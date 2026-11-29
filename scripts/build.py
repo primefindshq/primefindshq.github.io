@@ -1811,9 +1811,10 @@ def render_terms_page(site):
     )
 
 
-def render_removed_redirect(site, product, category):
-    """Tiny noindex page left at a removed product's old URL so it is not a dead 404:
-    it points visitors and search engines to the product's category page."""
+def render_removed_redirect(site, product, category, heading="המוצר הזה כבר לא זמין באתר"):
+    """Tiny noindex page left at a removed product's old URL (or at a video page whose
+    products were all removed) so it is not a dead 404: it points visitors and search
+    engines to the product's category page."""
     base = site["url"].rstrip("/")
     target = f"/category/{category['slug']}/"
     name = esc(category.get("name", ""))
@@ -1830,7 +1831,7 @@ def render_removed_redirect(site, product, category):
 </head>
 <body>
 <main>
-<h1>המוצר הזה כבר לא זמין באתר</h1>
+<h1>{esc(heading)}</h1>
 <p>מעבירים אתכם לקטגוריה <a href="{target}">{name}</a>.</p>
 </main>
 </body>
@@ -1987,6 +1988,18 @@ def main():
         )
 
     # ---- Redirects for removed products (old URL -> category page) ----
+    # A video whose products were all removed keeps its link-in-bio URL alive: it
+    # redirects to the category given as "fallbackCategory" in data/videos.json.
+    live_videos = {v["slug"] for v in videos}
+    with open(os.path.join(DATA_DIR, "videos.json"), encoding="utf-8") as f:
+        for v in json.load(f):
+            category = categories_by_slug.get(v.get("fallbackCategory", ""))
+            if v["slug"] not in live_videos and category:
+                write_file(
+                    os.path.join(PUBLIC_DIR, "v", v["slug"], "index.html"),
+                    render_removed_redirect(site, None, category, "המוצר מהסרטון כבר לא זמין באתר"),
+                )
+
     live_slugs = {p["slug"] for p in published}
     for product in products:
         if product.get("published") or product["slug"] in live_slugs:
