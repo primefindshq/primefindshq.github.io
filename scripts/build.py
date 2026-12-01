@@ -899,11 +899,12 @@ def render_homepage(site, categories, products, counts, collections=(), videos=(
     latest_cards = "".join(render_product_card(p, reveal_delay=min(i, 3) * 70) for i, p in enumerate(latest))
     latest_section = f"""
 <section class="section container" id="latest">
-  <div class="section-head" data-reveal="fade">
+  <div class="section-head section-head--split" data-reveal="fade">
     <div>
       <span class="eyebrow">חדש בקטלוג</span>
       <h2 class="section-title">נכנסו לאחרונה</h2>
     </div>
+    <a class="btn btn--secondary" href="/new/">כל החדשים {CHEVRON_ICON}</a>
   </div>
   <div class="grid-products grid-products--feature">{latest_cards}</div>
 </section>
@@ -1269,6 +1270,48 @@ def render_guides_index(site, guides):
         og_image=guides[0]["items"][0]["image"],
         body_html=body,
         active_nav="guides",
+    )
+
+
+def render_new_page(site, products):
+    """/new/: everything added in the last few catalog rounds, newest first, grouped by the day it was added."""
+    by_day = {}
+    for p in products:
+        by_day.setdefault((p.get("createdAt") or "")[:10], []).append(p)
+    days = sorted((d for d in by_day if d), reverse=True)[:4]
+    total = sum(len(by_day[d]) for d in days)
+    groups = ""
+    for d in days:
+        items = sorted(by_day[d], key=popularity, reverse=True)
+        cards = "".join(render_product_card(p, reveal_delay=min(i, 3) * 70) for i, p in enumerate(items))
+        groups += f"""
+<section class="section container new-day" aria-labelledby="new-{d}">
+  <div class="section-head">
+    <div>
+      <h2 class="section-title" id="new-{d}">נוספו ב-{format_date_long(d)}</h2>
+      <p class="section-desc">{len(items)} מוצרים חדשים. בדקנו שאמזון מציעה לכל אחד מהם משלוח לישראל ביום ההוספה.</p>
+    </div>
+  </div>
+  <div class="grid-products">{cards}</div>
+</section>
+"""
+    body = f"""
+<section class="page-hero container">
+  {render_breadcrumbs([("דף הבית", "/"), ("חדש באתר", None)])}
+  <span class="eyebrow">חדש בקטלוג</span>
+  <h1 class="section-title" style="font-size: var(--fs-display-lg);">חדש באתר</h1>
+  <p class="category-hero__desc">{total} המוצרים שנוספו לאחרונה, מהחדש לישן. אנחנו מוסיפים מוצרים כל יומיים, ובודקים מחדש את המוצרים הקיימים.</p>
+</section>
+{groups}
+"""
+    return base_page(
+        site,
+        title=f"חדש באתר: מוצרים שנוספו לאחרונה | {site['siteName']}",
+        description=f"{total} מוצרים חדשים מאמזון שנוספו לאחרונה לקטלוג, עם משלוח לישראל שנבדק ביום ההוספה.",
+        canonical_path="/new/",
+        og_image=by_day[days[0]][0]["image"] if days else None,
+        body_html=body,
+        extra_head=f'<script type="application/ld+json">{json.dumps(breadcrumb_ld(site, [("דף הבית", "/"), ("חדש באתר", None)]), ensure_ascii=False)}</script>',
     )
 
 
@@ -1941,6 +1984,7 @@ def main():
     videos = load_videos(published)
     guides = load_guides(published)
     write_file(os.path.join(PUBLIC_DIR, "index.html"), render_homepage(site, categories, published, counts, collections, videos, guides))
+    write_file(os.path.join(PUBLIC_DIR, "new", "index.html"), render_new_page(site, published))
 
     # ---- Gift guides ----
     if guides:
@@ -2028,6 +2072,7 @@ def main():
             "/accessibility.html", "/cookie-notice.html"]
     if guides:
         urls += ["/guides/"] + [f"/guides/{g['slug']}/" for g in guides] + ["/he/"]
+    urls += ["/new/"]
     urls += [f"/category/{c['slug']}/" for c in categories]
     urls += [f"/collection/{c['slug']}/" for c in collections]
     if videos:
