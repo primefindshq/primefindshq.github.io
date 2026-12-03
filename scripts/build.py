@@ -1427,12 +1427,16 @@ def render_videos_index(site, videos):
 # Product detail pages
 # --------------------------------------------------------------------------
 
-def render_product_page(site, product, category, related_products, featured_in=()):
+def render_product_page(site, product, category, related_products, featured_in=(), same_brand=()):
     images = [product["image"]] + product.get("additionalImages", [])
     featured_html = ""
     if featured_in:
         links = "".join(f'<li><a href="/guides/{g["slug"]}/">{esc(g["title"])}</a></li>' for g in featured_in)
         featured_html = f'<div class="featured-in"><h2 class="featured-in__title">מופיע במדריכים</h2><ul>{links}</ul></div>'
+    # Other available products of the same maker (Amazon byline in "brand"), as plain text links.
+    if same_brand:
+        links = "".join(f'<li><a href="/product/{p["slug"]}/">{esc(p["name"])}</a></li>' for p in same_brand)
+        featured_html += f'<div class="featured-in"><h2 class="featured-in__title">עוד מ-{esc(product["brand"])} באתר</h2><ul>{links}</ul></div>'
     thumbs_html = ""
     if len(images) > 1:
         thumbs = "".join(
@@ -2023,12 +2027,20 @@ def main():
 
     # ---- Product pages ----
     categories_by_slug = {c["slug"]: c for c in categories}
+    by_brand = {}
+    for p in published:
+        if p.get("brand") and p.get("availability") != "unavailable":
+            by_brand.setdefault(p["brand"].strip().lower(), []).append(p)
     for product in published:
         category = categories_by_slug[product["category"]]
         related = related_products(product, published)
+        rel_slugs = {p["slug"] for p in related}
+        same_brand = [p for p in by_brand.get((product.get("brand") or "").strip().lower(), [])
+                      if p["slug"] != product["slug"] and p["slug"] not in rel_slugs]
+        same_brand = sorted(same_brand, key=popularity, reverse=True)[:4]
         write_file(
             os.path.join(PUBLIC_DIR, "product", product["slug"], "index.html"),
-            render_product_page(site, product, category, related, guides_by_product.get(product["slug"], [])[:3]),
+            render_product_page(site, product, category, related, guides_by_product.get(product["slug"], [])[:3], same_brand),
         )
 
     # ---- Redirects for removed products (old URL -> category page) ----
