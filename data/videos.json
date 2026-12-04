@@ -11,7 +11,8 @@
         "slug": "swihauk-self-cleaning-slicker-brush-blue"
       }
     ],
-    "fallbackCategory": "pets"
+    "fallbackCategory": "pets",
+    "hidden": true
   },
   {
     "slug": "mosach",
@@ -19,7 +20,8 @@
     "blurb": "מערכון AI: נדלקה נורת מנוע, והמוסכניק כבר יודע כמה זה יעלה. לפני שרצים למוסך: קורא תקלות לרכב ANCEL AD310, שקורא ומוחק קודי תקלה במנוע. מתחבר לשקע OBD2, כבל 75 ס\"מ, חבר והפעל.",
     "date": "2026-12-02",
     "items": [],
-    "fallbackCategory": "travel"
+    "fallbackCategory": "travel",
+    "hidden": true
   },
   {
     "slug": "maamad",
@@ -32,7 +34,8 @@
         "label": "מעמד טלפון מגנטי לרכב Miracase",
         "slug": "miracase-magnetic-vent-car-phone-mount"
       }
-    ]
+    ],
+    "hidden": true
   },
   {
     "slug": "aba-levad-4",
@@ -50,7 +53,8 @@
         "label": "בקבוק ילדים Thermos Funtainer",
         "slug": "thermos-funtainer-kids-water-bottle-bluey-12-oz"
       }
-    ]
+    ],
+    "hidden": true
   },
   {
     "slug": "aba-levad-3",
@@ -68,7 +72,8 @@
         "label": "מברשת להתרת קשרים Wet Brush Original",
         "slug": "wet-brush-original-detangler-black-frost"
       }
-    ]
+    ],
+    "hidden": true
   },
   {
     "slug": "aba-levad-2",
@@ -86,7 +91,8 @@
         "label": "ראש טוש ידני AquaCare, 8 מצבים",
         "slug": "aquacare-8-mode-handheld-shower-head"
       }
-    ]
+    ],
+    "hidden": true
   },
   {
     "slug": "aba-levad-1",
@@ -104,7 +110,8 @@
         "label": "מערכת שטיפה O-Cedar EasyWring",
         "slug": "o-cedar-easywring-spin-mop-bucket"
       }
-    ]
+    ],
+    "hidden": true
   },
   {
     "slug": "puzzle",
@@ -117,7 +124,8 @@
         "label": "פאזל הצלילים כלי רכב של Melissa & Doug",
         "slug": "melissa-doug-vehicles-sound-puzzle"
       }
-    ]
+    ],
+    "hidden": true
   },
   {
     "slug": "simon",
@@ -130,7 +138,8 @@
         "label": "משחק הזיכרון Simon Micro של Hasbro",
         "slug": "hasbro-simon-micro-series"
       }
-    ]
+    ],
+    "hidden": true
   },
   {
     "slug": "tinoket",
@@ -138,7 +147,8 @@
     "blurb": "אבא מהנדס, תינוקת, ודלי קוביות. אבא מנסה להכניס משולש לחור של העיגול כבר שלוש דקות. התינוקת? פותחת את המכסה וזורקת הכל פנימה. הקוביות: 10 קוביות צבעוניות ודלי עם מכסה למיון צורות, מגיל 6 חודשים. המחיר בדולרים לפי אמזון ארה״ב, לפני משלוח ומיסים. לפני הזמנה כדאי לבדוק שהמוצר נשלח לישראל.",
     "date": "2026-11-27",
     "items": [],
-    "fallbackCategory": "kids"
+    "fallbackCategory": "kids",
+    "hidden": true
   },
   {
     "slug": "kafe-kar",
@@ -151,7 +161,8 @@
         "label": "כוס תרמית YETI Rambler, ‏590 מ\"ל",
         "slug": "yeti-rambler-20-oz-tumbler-royal-blue"
       }
-    ]
+    ],
+    "hidden": true
   },
   {
     "slug": "masenet",
@@ -159,7 +170,8 @@
     "blurb": "אבא חיפש מסננת, ואמא אמרה שיש לנו בבית. המסננת שיש לנו בבית: מכסה של סיר ותפילה, והפסטה בכיור. אז סבתא הזמינה שלוש מסננות רשת מנירוסטה בגדלים שונים, לפסטה, לשטיפת פירות או לניפוי קמח. ואבא? עדיין עם המכסה. המחיר בדולרים לפי אמזון ארה״ב, לפני משלוח ומיסים. לפני הזמנה כדאי לבדוק שהמוצר נשלח לישראל.",
     "date": "2026-11-25",
     "items": [],
-    "fallbackCategory": "kitchen"
+    "fallbackCategory": "kitchen",
+    "hidden": true
   },
   {
     "slug": "kubiya",
@@ -172,7 +184,8 @@
         "label": "קובייה הונגרית מגנטית GAN 356 M",
         "slug": "gan-356-m-magnetic-speed-cube"
       }
-    ]
+    ],
+    "hidden": true
   },
   {
     "slug": "kor",
@@ -185,7 +198,8 @@
         "label": "מזרן מחמם עצמי לחתולים וכלבים Mora Pets",
         "slug": "mora-pets-self-warming-cat-bed-mat"
       }
-    ]
+    ],
+    "hidden": true
   },
   {
     "slug": "kash",
@@ -198,7 +212,8 @@
         "label": "מסנן מים אישי LifeStraw",
         "slug": "lifestraw-personal-water-filter-blue"
       }
-    ]
+    ],
+    "hidden": true
   },
   {
     "slug": "formula",
@@ -211,7 +226,8 @@
         "label": "Hot Wheels פורמולה 1 עונת 2025, 10 מכוניות",
         "slug": "hot-wheels-formula-1-2025-10-pack"
       }
-    ]
+    ],
+    "hidden": true
   },
   {
     "slug": "madhom",
@@ -224,7 +240,8 @@
         "label": "מדחום גלילאו מזכוכית Lily's Home",
         "slug": "lilys-home-14-inch-glass-galileo-thermometer"
       }
-    ]
+    ],
+    "hidden": true
   },
   {
     "slug": "karaoke",
@@ -237,7 +254,8 @@
         "label": "מיקרופון קריוקי BONAOK Q37",
         "slug": "bonaok-bluetooth-karaoke-microphone-q37-rose-gold"
       }
-    ]
+    ],
+    "hidden": true
   },
   {
     "slug": "sushi",
@@ -250,7 +268,8 @@
         "label": "ערכת הכנת סושי Delamu, 20 חלקים",
         "slug": "delamu-20-in-1-sushi-making-kit"
       }
-    ]
+    ],
+    "hidden": true
   },
   {
     "slug": "lehaka",
@@ -263,7 +282,8 @@
         "label": "להקה בקופסה Melissa & Doug, 10 כלי נגינה",
         "slug": "melissa-and-doug-band-in-a-box"
       }
-    ]
+    ],
+    "hidden": true
   },
   {
     "slug": "kubiyot",
@@ -276,7 +296,8 @@
         "label": "סט 8 קוביות אריזה BAGAIL",
         "slug": "bagail-8-set-packing-cubes-cream"
       }
-    ]
+    ],
+    "hidden": true
   },
   {
     "slug": "kroks",
@@ -289,7 +310,8 @@
         "label": "Crocs Classic Clog, לבן",
         "slug": "crocs-classic-clog-white"
       }
-    ]
+    ],
+    "hidden": true
   },
   {
     "slug": "tupim",
@@ -302,7 +324,8 @@
         "label": "מערכת תופים לילדים VTech KidiBeats",
         "slug": "vtech-kidibeats-kids-drum-set"
       }
-    ]
+    ],
+    "hidden": true
   },
   {
     "slug": "gal",
@@ -310,7 +333,8 @@
     "blurb": "משחק שבו הקבוצות מנחשות איפה נופל רמז על סקאלה, למשל בין חם לקר. לומדים בדקה, ומשחק אחד נמשך כחצי שעה. 2 עד 12 שחקנים, והמשחק באנגלית. המחיר בדולרים לפי אמזון ארה״ב, לפני משלוח ומיסים. לפני הזמנה כדאי לבדוק שהמוצר נשלח לישראל.",
     "date": "2026-11-18",
     "items": [],
-    "fallbackCategory": "gaming"
+    "fallbackCategory": "gaming",
+    "hidden": true
   },
   {
     "slug": "botz",
@@ -323,7 +347,8 @@
         "label": "שטיח כניסה סופג Muddy Mat",
         "slug": "muddy-mat-absorbent-chenille-door-mat"
       }
-    ]
+    ],
+    "hidden": true
   },
   {
     "slug": "matanot",
@@ -336,7 +361,8 @@
         "label": "MEGA BLOKS שקית בנייה, 80 חלקים",
         "slug": "mega-bloks-big-building-bag-80-pieces"
       }
-    ]
+    ],
+    "hidden": true
   },
   {
     "slug": "mayim",
@@ -349,7 +375,8 @@
         "label": "חוברת צביעה במים Melissa & Doug Water WOW! חיות",
         "slug": "melissa-doug-water-wow-animals"
       }
-    ]
+    ],
+    "hidden": true
   },
   {
     "slug": "geshem",
@@ -362,7 +389,8 @@
         "label": "4 שטיחוני גומי לרכב BDK",
         "slug": "bdk-4-piece-all-weather-car-floor-mats"
       }
-    ]
+    ],
+    "hidden": true
   },
   {
     "slug": "kir",
@@ -375,7 +403,8 @@
         "label": "גלאי קורות Franklin ProSensor M210",
         "slug": "franklin-sensors-prosensor-m210-stud-finder"
       }
-    ]
+    ],
+    "hidden": true
   },
   {
     "slug": "vilon",
@@ -388,7 +417,8 @@
         "label": "וילונות האפלה NICETOWN, זוג",
         "slug": "nicetown-blackout-curtains-42x63-black"
       }
-    ]
+    ],
+    "hidden": true
   },
   {
     "slug": "ke-ara",
@@ -401,7 +431,8 @@
         "label": "קערת האכלה איטית Outward Hound",
         "slug": "outward-hound-fun-feeder-slo-bowl-medium"
       }
-    ]
+    ],
+    "hidden": true
   },
   {
     "slug": "til",
@@ -414,7 +445,8 @@
         "label": "משגר Stomp Rocket Ultra",
         "slug": "stomp-rocket-ultra-launcher-4-rockets"
       }
-    ]
+    ],
+    "hidden": true
   },
   {
     "slug": "kafe",
@@ -422,7 +454,8 @@
     "blurb": "מקציף חלב ידני על סוללות, עם מעמד. המחיר בדולרים לפי אמזון ארה״ב, לפני משלוח ומיסים. לפני הזמנה כדאי לבדוק שהמוצר נשלח לישראל.",
     "date": "2026-11-11",
     "items": [],
-    "fallbackCategory": "kitchen"
+    "fallbackCategory": "kitchen",
+    "hidden": true
   },
   {
     "slug": "mangal",
@@ -435,7 +468,8 @@
         "label": "מדחום בשר TempSwift",
         "slug": "temppro-tempswift-instant-read-thermometer"
       }
-    ]
+    ],
+    "hidden": true
   },
   {
     "slug": "kesher",
@@ -448,7 +482,8 @@
         "label": "מכשירי קשר Retevis RT628, זוג",
         "slug": "retevis-rt628-kids-walkie-talkies-2-pack-red"
       }
-    ]
+    ],
+    "hidden": true
   },
   {
     "slug": "kar",
@@ -471,7 +506,8 @@
         "label": "מחממי ידיים HotHands",
         "slug": "hothands-hand-warmers-40-pairs"
       }
-    ]
+    ],
+    "hidden": true
   },
   {
     "slug": "savta",
@@ -484,7 +520,8 @@
         "label": "משחק הקלפים UNO",
         "slug": "mattel-uno-card-game"
       }
-    ]
+    ],
+    "hidden": true
   },
   {
     "slug": "hor",
@@ -497,7 +534,8 @@
         "label": "Drop Stop, זוג",
         "slug": "drop-stop-car-seat-gap-filler-2-pack"
       }
-    ]
+    ],
+    "hidden": true
   },
   {
     "slug": "kelev",
@@ -510,7 +548,8 @@
         "label": "KONG Classic, גדול",
         "slug": "kong-classic-stuffable-dog-toy-large"
       }
-    ]
+    ],
+    "hidden": true
   },
   {
     "slug": "mitriya",
@@ -523,7 +562,8 @@
         "label": "מטריית Repel",
         "slug": "repel-windproof-travel-umbrella-black"
       }
-    ]
+    ],
+    "hidden": true
   },
   {
     "slug": "hashod",
@@ -546,7 +586,8 @@
         "label": "זוג פנסי קמפינג",
         "slug": "etekcity-led-camping-lantern-2-pack"
       }
-    ]
+    ],
+    "hidden": true
   },
   {
     "slug": "kama",
@@ -564,7 +605,8 @@
         "label": "מגלח בדים",
         "slug": "conair-fabric-shaver-lint-remover"
       }
-    ]
+    ],
+    "hidden": true
   },
   {
     "slug": "ima",
@@ -587,7 +629,8 @@
         "label": "שמיכת פליז",
         "slug": "bedsure-gentlesoft-white-throw-blanket"
       }
-    ]
+    ],
+    "hidden": true
   },
   {
     "slug": "natbag",
@@ -605,6 +648,7 @@
         "label": "נרתיק לדרכון",
         "slug": "hero-rfid-neck-wallet-passport-holder"
       }
-    ]
+    ],
+    "hidden": true
   }
 ]

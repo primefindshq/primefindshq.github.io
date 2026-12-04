@@ -95,6 +95,8 @@ def load_videos(published):
     by_slug = {p["slug"]: p for p in published}
     out = []
     for v in raw:
+        if v.get("hidden"):  # not live on the current social accounts: no page
+            continue
         items = [{**i, "product": by_slug[i["slug"]]} for i in v["items"] if i["slug"] in by_slug]
         if items:
             out.append({**v, "items": sorted(items, key=lambda i: i["n"])})
@@ -294,11 +296,15 @@ HEADER_NAV = [
 ]
 
 
+HAS_VIDEOS = True
+
+
 def render_header(site, active=None):
+    nav = [n for n in HEADER_NAV if HAS_VIDEOS or n[0] != "videos"]
     header_links = "".join(
         f'<a class="header-nav__link" href="{href}" aria-current="page">{esc(label)}</a>' if active == key
         else f'<a class="header-nav__link" href="{href}">{esc(label)}</a>'
-        for key, label, href in HEADER_NAV
+        for key, label, href in nav
     )
     return f"""
 <a class="skip-link" href="#main-content">דילוג לתוכן הראשי</a>
@@ -324,7 +330,7 @@ def render_header(site, active=None):
 def render_site_index(site, categories, counts):
     nav_links = "".join(
         f'<li><a class="site-index__nav-link" href="{link["href"]}">{esc(link["label"])}</a></li>'
-        for link in site["navLinks"]
+        for link in site["navLinks"] if HAS_VIDEOS or link["href"] != "/v/"
     )
     cat_items = "".join(
         f'<a class="site-index__cat" href="/category/{c["slug"]}/">'
@@ -469,7 +475,7 @@ def render_footer(site):
     categories_links = "".join(
         f'<li><a href="/category/{c["slug"]}/">{esc(c["name"])}</a></li>' for c in _ALL_CATEGORIES
     )
-    nav_links = "".join(f'<li><a href="{l["href"]}">{esc(l["label"])}</a></li>' for l in site["navLinks"])
+    nav_links = "".join(f'<li><a href="{l["href"]}">{esc(l["label"])}</a></li>' for l in site["navLinks"] if HAS_VIDEOS or l["href"] != "/v/")
     legal_links = "".join(f'<li><a href="{l["href"]}">{esc(l["label"])}</a></li>' for l in site["footerLegalLinks"])
     instagram = site["social"].get("instagram", "")
     # With no Instagram account configured the icon would be a control that does nothing
@@ -1986,6 +1992,13 @@ def main():
     # ---- Homepage ----
     collections = []
     videos = load_videos(published)
+    global HAS_VIDEOS
+    HAS_VIDEOS = bool(videos)
+    # Remove pages of videos that are hidden or gone (stale files would stay live otherwise).
+    vdir = os.path.join(PUBLIC_DIR, "v")
+    if os.path.isdir(vdir):
+        import shutil
+        shutil.rmtree(vdir)
     guides = load_guides(published)
     write_file(os.path.join(PUBLIC_DIR, "index.html"), render_homepage(site, categories, published, counts, collections, videos, guides))
     write_file(os.path.join(PUBLIC_DIR, "new", "index.html"), render_new_page(site, published))
@@ -2050,7 +2063,7 @@ def main():
     with open(os.path.join(DATA_DIR, "videos.json"), encoding="utf-8") as f:
         for v in json.load(f):
             category = categories_by_slug.get(v.get("fallbackCategory", ""))
-            if v["slug"] not in live_videos and category:
+            if v["slug"] not in live_videos and category and not v.get("hidden"):
                 write_file(
                     os.path.join(PUBLIC_DIR, "v", v["slug"], "index.html"),
                     render_removed_redirect(site, None, category, "המוצר מהסרטון כבר לא זמין באתר"),
