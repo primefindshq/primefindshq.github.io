@@ -25,6 +25,7 @@ import json
 import math
 import os
 import shutil
+import articles_he
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA_DIR = os.path.join(ROOT, "data")
@@ -928,7 +929,11 @@ def render_homepage(site, categories, products, counts, collections=(), videos=(
         "logo": site["url"].rstrip("/") + "/assets/logo/favicon-512.png",
         "description": site["description"],
     })
-    extra_head = f'<script type="application/ld+json">{ld_json}</script>'
+    website_ld = json.dumps({
+        "@context": "https://schema.org", "@type": "WebSite", "name": site["siteName"],
+        "alternateName": ["שודדים", "Shodedim"], "url": site["url"].rstrip("/") + "/", "inLanguage": "he",
+    }, ensure_ascii=False)
+    extra_head = f'<script type="application/ld+json">{ld_json}</script><script type="application/ld+json">{website_ld}</script>'
 
     return base_page(
         site,
@@ -1344,6 +1349,10 @@ def render_hebrew_page(site, guides):
   <p class="he-note">הקישורים באתר הם קישורי שותפים: אם קונים דרכם, ייתכן שנקבל עמלה מאמזון, בלי עלות נוספת עבורכם. <a href="/affiliate-disclosure.html">לגילוי הנאות</a>.</p>
 </section>
 <section class="section container he-page">
+  <h2 class="section-title">כל מה שצריך לדעת על קניות מאמזון</h2>
+  <div class="he-guides">{articles_he.article_links()}</div>
+</section>
+<section class="section container he-page">
   <h2 class="section-title">מדריכי מתנות</h2>
   <div class="he-guides">{links}</div>
 </section>
@@ -1520,6 +1529,7 @@ def render_product_page(site, product, category, related_products, featured_in=(
       <div class="cta-panel pd-enter pd-enter--3">
         <a class="btn btn--primary btn--full" data-affiliate-link data-product-slug="{product['slug']}" aria-label="בדיקת מחיר באמזון: {esc(product['name'])} (נפתח בלשונית חדשה)">בדיקת מחיר באמזון {CHEVRON_ICON}</a>
         <p class="cta-panel__disclaimer"><strong>לפני ההזמנה, בדקו באמזון שהמוצר נשלח לישראל ומה עלות המשלוח.</strong> נפתח בלשונית חדשה. קישור שותפים: ייתכן שנקבל עמלה, בלי עלות נוספת עבורכם. <a href="/affiliate-disclosure.html">גילוי נאות</a>.</p>
+        <p class="cta-panel__disclaimer"><a href="/he/free-shipping/">משלוח חינם לישראל מעל 49 דולר</a> · <a href="/he/vat-customs/">מתי משלמים מע״מ</a></p>
       </div>
       <div class="pd-enter pd-enter--4">
         <h2 class="sr-only">על המוצר</h2>
@@ -2050,6 +2060,11 @@ def main():
         for guide in guides:
             write_file(os.path.join(PUBLIC_DIR, "guides", guide["slug"], "index.html"), render_guide_page(site, guide, guides))
         write_file(os.path.join(PUBLIC_DIR, "he", "index.html"), render_hebrew_page(site, guides))
+    _updated = max((p.get("updatedAt") or p.get("createdAt") or "")[:10] for p in published)
+    for _a in articles_he.ARTICLES:
+        write_file(os.path.join(PUBLIC_DIR, "he", _a["slug"], "index.html"),
+                   articles_he.render_article(site, _a, published, base_page=base_page,
+                                              render_product_card=render_product_card, esc=esc, updated=_updated))
     guides_by_product = {}
     for guide in guides:
         for p in guide["items"]:
@@ -2138,6 +2153,7 @@ def main():
             "/accessibility.html", "/cookie-notice.html"]
     if guides:
         urls += ["/guides/"] + [f"/guides/{g['slug']}/" for g in guides] + ["/he/"]
+    urls += [f"/he/{a['slug']}/" for a in articles_he.ARTICLES]
     urls += ["/new/"]
     urls += [f"/category/{c['slug']}/" for c in categories]
     urls += [f"/collection/{c['slug']}/" for c in collections]
