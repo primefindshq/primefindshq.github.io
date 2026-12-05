@@ -1491,12 +1491,18 @@ def render_product_page(site, product, category, related_products, featured_in=(
             f'style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe></div></div>'
         )
 
+    # Smaller WebP first for the main photo (see add_medium_photo); the original stays the fallback src.
+    main_srcset = ""
+    if product.get("medium") and product.get("image_w"):
+        main_srcset = (f' srcset="{product["medium"]} {product["medium_w"]}w, {product["image"]} {product["image_w"]}w"'
+                       f' sizes="(max-width: 900px) calc(100vw - 2rem), 560px"')
+
     body = f"""
 <section class="section container" data-product-app data-product-slug="{product['slug']}">
   {render_breadcrumbs([("דף הבית", "/"), (category['name'], f"/category/{category['slug']}/"), (product['name'], None)])}
   <div class="product-detail">
     <div class="product-detail__gallery pd-gallery-enter">
-      <div class="product-detail__gallery-main"><img src="{product['image']}" alt="{esc(product['name'])}" data-gallery-main loading="eager" fetchpriority="high" width="800" height="800" style="view-transition-name: product-photo-{product['slug']}" /></div>
+      <div class="product-detail__gallery-main"><img src="{product['image']}"{main_srcset} alt="{esc(product['name'])}" data-gallery-main loading="eager" fetchpriority="high" width="800" height="800" style="view-transition-name: product-photo-{product['slug']}" /></div>
       {thumbs_html}
     </div>
     <div>
@@ -1922,6 +1928,12 @@ _ALL_COUNTS = {}
 
 THUMB_DIR = os.path.join("assets", "images", "thumbs")
 THUMB_SIZE = 480
+# Product pages show the main photo at up to ~560 CSS px (about 360 px on phones), so phones and laptops
+# rarely need the 1500px original. A 1200px WebP copy (enough for 3x phone screens) is offered first in the
+# photo's srcset; browsers that need more (wide high-DPR screens) still get the
+# original. Generated once, like the card thumbnails.
+MEDIUM_DIR = os.path.join("assets", "images", "medium")
+MEDIUM_SIZE = 1200
 
 
 def add_card_thumbs(products):
@@ -1958,6 +1970,35 @@ def add_card_thumbs(products):
             except (OSError, ValueError):
                 continue
         p["thumb"] = "/" + rel.replace(os.sep, "/")
+        add_medium_photo(p, src, Image)
+
+
+def add_medium_photo(p, src, Image):
+    """Write public/assets/images/medium/<slug>.webp (1200px) and record the widths
+    the product page needs for its srcset (p["medium"], p["medium_w"], p["image_w"]).
+    Skipped when the original is not wider than the medium copy would be."""
+    rel = os.path.join(MEDIUM_DIR, p["slug"] + ".webp")
+    dst = os.path.join(PUBLIC_DIR, rel)
+    try:
+        with Image.open(src) as im:
+            w, h = im.size
+            if max(w, h) <= MEDIUM_SIZE:
+                return
+            if not os.path.exists(dst) or os.path.getmtime(dst) < os.path.getmtime(src):
+                im = im.convert("RGBA") if im.mode in ("P", "LA", "RGBA") else im.convert("RGB")
+                if im.mode == "RGBA":
+                    bg = Image.new("RGB", im.size, (255, 255, 255))
+                    bg.paste(im, mask=im.split()[3])
+                    im = bg
+                im.thumbnail((MEDIUM_SIZE, MEDIUM_SIZE), Image.LANCZOS)
+                os.makedirs(os.path.dirname(dst), exist_ok=True)
+                im.save(dst, "WEBP", quality=75, method=6)
+            with Image.open(dst) as m:
+                p["medium_w"] = m.size[0]
+            p["image_w"] = w
+            p["medium"] = "/" + rel.replace(os.sep, "/")
+    except (OSError, ValueError):
+        return
 
 
 def write_file(path, content):

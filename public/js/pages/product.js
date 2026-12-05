@@ -46,6 +46,10 @@ document.addEventListener('DOMContentLoaded', async () => {
       thumb.setAttribute('aria-pressed', 'true');
       if (!mainImg) return;
       const nextSrc = thumb.dataset.fullSrc;
+      // The first photo may come with a srcset (smaller WebP); drop it so the
+      // chosen photo's src is what the browser shows.
+      mainImg.removeAttribute('srcset');
+      mainImg.removeAttribute('sizes');
       if (prefersReducedMotion()) {
         mainImg.src = nextSrc;
         return;
