@@ -541,3 +541,13 @@ html[data-motion="reduce"] [data-reveal] { opacity: 1; transform: none; }
 .product-detail__ship-note > span {
   font-weight: 700;
 }
+
+/* Footer: fifth column with the Hebrew "buying from Amazon in Israel" guides (2026-12-06) */
+.footer-grid { grid-template-columns: 1.3fr repeat(4, 1fr); }
+@media (max-width: 900px) {
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+  .footer-grid > .footer-brand { grid-column: 1 / -1; }
+}
+@media (max-width: 560px) {
+  .footer-grid { grid-template-columns: 1fr; }
+}

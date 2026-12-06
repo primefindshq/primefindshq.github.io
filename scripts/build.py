@@ -478,6 +478,10 @@ def render_footer(site):
     )
     nav_links = "".join(f'<li><a href="{l["href"]}">{esc(l["label"])}</a></li>' for l in site["navLinks"] if HAS_VIDEOS or l["href"] != "/v/")
     legal_links = "".join(f'<li><a href="{l["href"]}">{esc(l["label"])}</a></li>' for l in site["footerLegalLinks"])
+    # Every page links to the Hebrew "buying from Amazon in Israel" guides, so they are easy
+    # to find for visitors and for search engines (they answer real shopping questions).
+    he_links = '<li><a href="/he/">איך קונים מאמזון לישראל</a></li>' + "".join(
+        f'<li><a href="/he/{a["slug"]}/">{esc(a["h1"])}</a></li>' for a in articles_he.ARTICLES)
     instagram = site["social"].get("instagram", "")
     # With no Instagram account configured the icon would be a control that does nothing
     # (and only explained itself in a hover tooltip), so it is left out of the
@@ -503,6 +507,10 @@ def render_footer(site):
       <div>
         <h2 class="footer-heading">קטגוריות</h2>
         <ul class="footer-links">{categories_links}</ul>
+      </div>
+      <div>
+        <h2 class="footer-heading">קונים מאמזון לישראל</h2>
+        <ul class="footer-links">{he_links}</ul>
       </div>
       <div>
         <h2 class="footer-heading">מידע ועזרה</h2>
@@ -1529,7 +1537,7 @@ def render_product_page(site, product, category, related_products, featured_in=(
       <div class="cta-panel pd-enter pd-enter--3">
         <a class="btn btn--primary btn--full" data-affiliate-link data-product-slug="{product['slug']}" aria-label="בדיקת מחיר באמזון: {esc(product['name'])} (נפתח בלשונית חדשה)">בדיקת מחיר באמזון {CHEVRON_ICON}</a>
         <p class="cta-panel__disclaimer"><strong>לפני ההזמנה, בדקו באמזון שהמוצר נשלח לישראל ומה עלות המשלוח.</strong> נפתח בלשונית חדשה. קישור שותפים: ייתכן שנקבל עמלה, בלי עלות נוספת עבורכם. <a href="/affiliate-disclosure.html">גילוי נאות</a>.</p>
-        <p class="cta-panel__disclaimer"><a href="/he/free-shipping/">משלוח חינם לישראל מעל 49 דולר</a> · <a href="/he/vat-customs/">מתי משלמים מע״מ</a></p>
+        <p class="cta-panel__disclaimer"><a href="/he/free-shipping/">משלוח חינם לישראל מעל 49 דולר</a> · <a href="/he/vat-customs/">מתי משלמים מע״מ</a> · <a href="/he/returns/">איך מחזירים מוצר</a></p>
       </div>
       <div class="pd-enter pd-enter--4">
         <h2 class="sr-only">על המוצר</h2>
