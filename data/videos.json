@@ -19,7 +19,8 @@
     "blurb": "מערכון AI: נדלקה נורת מנוע, והמוסכניק כבר יודע כמה זה יעלה. לפני שרצים למוסך: קורא תקלות לרכב ANCEL AD310, שקורא ומוחק קודי תקלה במנוע. מתחבר לשקע OBD2, כבל 75 ס\"מ, חבר והפעל.",
     "date": "2026-12-07",
     "items": [],
-    "fallbackCategory": "travel"
+    "fallbackCategory": "travel",
+    "hidden": true
   },
   {
     "slug": "maamad",
