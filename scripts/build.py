@@ -1232,6 +1232,10 @@ def render_guide_page(site, guide, guides):
   <h2 class="section-title">שאלות נפוצות</h2>
   {faqs}
 </section>
+<section class="section container" aria-labelledby="before-order">
+  <h2 class="section-title" id="before-order">לפני שמזמינים מתנה מאמזון</h2>
+  <div class="he-guides"><a class="he-guide" href="/he/free-shipping/"><span>משלוח חינם לישראל: מה התנאים</span></a><a class="he-guide" href="/he/vat-customs/"><span>מתי משלמים מע״מ על ההזמנה</span></a><a class="he-guide" href="/he/tracking/"><span>איך עוקבים אחרי המשלוח</span></a><a class="he-guide" href="/he/returns/"><span>ואם המתנה לא מתאימה: החזרות</span></a></div>
+</section>
 <section class="section container">
   <span class="eyebrow">עוד רעיונות</span>
   <h2 class="section-title">עוד מדריכי מתנות</h2>
@@ -1537,7 +1541,7 @@ def render_product_page(site, product, category, related_products, featured_in=(
       <div class="cta-panel pd-enter pd-enter--3">
         <a class="btn btn--primary btn--full" data-affiliate-link data-product-slug="{product['slug']}" aria-label="בדיקת מחיר באמזון: {esc(product['name'])} (נפתח בלשונית חדשה)">בדיקת מחיר באמזון {CHEVRON_ICON}</a>
         <p class="cta-panel__disclaimer"><strong>לפני ההזמנה, בדקו באמזון שהמוצר נשלח לישראל ומה עלות המשלוח.</strong> נפתח בלשונית חדשה. קישור שותפים: ייתכן שנקבל עמלה, בלי עלות נוספת עבורכם. <a href="/affiliate-disclosure.html">גילוי נאות</a>.</p>
-        <p class="cta-panel__disclaimer"><a href="/he/free-shipping/">משלוח חינם לישראל מעל 49 דולר</a> · <a href="/he/vat-customs/">מתי משלמים מע״מ</a> · <a href="/he/returns/">איך מחזירים מוצר</a></p>
+        <p class="cta-panel__disclaimer"><a href="/he/free-shipping/">משלוח חינם לישראל מעל 49 דולר</a> · <a href="/he/vat-customs/">מתי משלמים מע״מ</a> · <a href="/he/tracking/">מעקב משלוח</a> · <a href="/he/returns/">איך מחזירים מוצר</a></p>
       </div>
       <div class="pd-enter pd-enter--4">
         <h2 class="sr-only">על המוצר</h2>
