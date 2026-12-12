@@ -1,5 +1,33 @@
 [
   {
+    "slug": "vilon",
+    "title": "העיר שבה אי אפשר לישון",
+    "blurb": "סיפור אנימציה: בעיר הזו השמש לא שוקעת, ואף אחד לא ישן. הפתרון: זוג וילונות האפלה של NICETOWN.",
+    "date": "2026-12-12",
+    "items": [
+      {
+        "n": 1,
+        "label": "וילונות האפלה NICETOWN, זוג",
+        "slug": "nicetown-blackout-curtains-42x63-black"
+      }
+    ],
+    "fallbackCategory": "home"
+  },
+  {
+    "slug": "matan",
+    "title": "נגמרה הסוללה? נעלמת",
+    "blurb": "סיפור אנימציה: בעיר הזו, מי שנגמרת לו הסוללה פשוט נעלם. מה שמציל את המצב: מטען לרכב Belkin 42W, שטוען שני מכשירים במקביל.",
+    "date": "2026-12-11",
+    "items": [
+      {
+        "n": 1,
+        "label": "מטען לרכב Belkin 42W",
+        "slug": "belkin-boostcharge-42w-dual-car-charger"
+      }
+    ],
+    "fallbackCategory": "travel"
+  },
+  {
     "slug": "matriya",
     "title": "העיר שבה אף מטרייה לא שורדת",
     "blurb": "סיפור אנימציה: בעיר הזו הרוח הופכת כל מטרייה, וכולם רטובים כל החורף. חוץ מאיש אחד. הסוד שלו: מטרייה עמידה ברוח Repel, עם יותר מ-100,000 דירוגים באמזון.",
@@ -420,20 +448,6 @@
         "n": 1,
         "label": "גלאי קורות Franklin ProSensor M210",
         "slug": "franklin-sensors-prosensor-m210-stud-finder"
-      }
-    ],
-    "hidden": true
-  },
-  {
-    "slug": "vilon",
-    "title": "שבת, 6 בבוקר: וילונות האפלה NICETOWN",
-    "blurb": "זוג פאנלים עם טבעות, כ-107 על 160 ס״מ כל אחד. המחיר בדולרים לפי אמזון ארה״ב, לפני משלוח ומיסים. לפני הזמנה כדאי לבדוק שהמוצר נשלח לישראל.",
-    "date": "2026-11-12",
-    "items": [
-      {
-        "n": 1,
-        "label": "וילונות האפלה NICETOWN, זוג",
-        "slug": "nicetown-blackout-curtains-42x63-black"
       }
     ],
     "hidden": true
