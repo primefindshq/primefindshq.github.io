@@ -843,7 +843,7 @@ def render_homepage(site, categories, products, counts, collections=(), videos=(
     <div class="hero__intro">
       <span class="hero__eyebrow hero-enter hero-enter--1">שלל נבחר מאמזון</span>
       <h1 class="hero__title">{" ".join(title_html)}</h1>
-      <p class="hero__sub hero-enter hero-enter--2">עוברים על רבי המכר של אמזון ומשאירים רק מוצרים עם דירוג גבוה ואלפי ביקורות. כל השאר נשאר על המדף.</p>
+      <p class="hero__sub hero-enter hero-enter--2">עוברים על רבי המכר של אמזון ומשאירים רק מוצרים עם דירוג גבוה, רובם עם אלפי ביקורות. כל השאר נשאר על המדף.</p>
       <div class="hero__ctas hero-enter hero-enter--3">
         <a class="btn btn--primary" href="{'/guides/' if guides else '#categories'}">{'למדריכי המתנות' if guides else 'לקטלוג'} {CHEVRON_ICON}</a>
         <a class="btn btn--on-dark" href="#categories">כל הקטגוריות</a>
@@ -1323,7 +1323,7 @@ def render_new_page(site, products):
   {render_breadcrumbs([("דף הבית", "/"), ("חדש באתר", None)])}
   <span class="eyebrow">חדש בקטלוג</span>
   <h1 class="section-title" style="font-size: var(--fs-display-lg);">חדש באתר</h1>
-  <p class="category-hero__desc">{total} המוצרים שנוספו לאחרונה, מהחדש לישן. אנחנו מוסיפים מוצרים כל יומיים, ובודקים מחדש את המוצרים הקיימים.</p>
+  <p class="category-hero__desc">{total} המוצרים שנוספו לאחרונה, מהחדש לישן. לכל מוצר מופיע בעמוד שלו תאריך הבדיקה האחרונה.</p>
 </section>
 {groups}
 """
@@ -1353,6 +1353,7 @@ def render_hebrew_page(site, guides):
 </section>
 <section class="section container he-page">
   <ol class="he-steps">
+    <li>פעם ראשונה באמזון? כדאי קודם להגדיר כתובת בישראל ותצוגה בעברית: <a href="/he/amazon-hebrew/">אמזון בעברית</a>.</li>
     <li>לוחצים על הכפתור <strong>בדיקת מחיר באמזון</strong> ליד המוצר. הקישור פותח את עמוד המוצר באמזון בלשונית חדשה.</li>
     <li>באמזון בודקים את המחיר העדכני, אם המוצר נשלח לישראל ומה עלות המשלוח. לא כל מוצר נשלח לישראל. אמזון מציעה משלוח חינם לישראל על מוצרים מסוימים בהזמנה מעל $49, וזה מופיע בעמוד המוצר כשהם זכאים.</li>
     <li>מוצרים חשמליים מארה״ב מיועדים בדרך כלל למתח של 120 וולט, ובישראל המתח הוא 230 וולט. כדאי לבדוק זאת לפני שקונים.</li>
