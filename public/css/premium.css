@@ -551,3 +551,10 @@ html[data-motion="reduce"] [data-reveal] { opacity: 1; transform: none; }
 @media (max-width: 560px) {
   .footer-grid { grid-template-columns: 1fr; }
 }
+
+/* /he/ articles: show step numbers and bullets (base.css removes them), fit 2-column tables on phones (2026-12-16) */
+.he-article ol, .he-steps { list-style: decimal; }
+.he-article ul { list-style: disc; }
+.he-article li::marker, .he-steps li::marker { color: var(--color-coral); font-weight: 600; }
+.he-table--2 { min-width: 0; }
+.he-table--2 th { width: 42%; }
