@@ -1,5 +1,19 @@
 [
   {
+    "slug": "mangal-saruf",
+    "title": "עיר של מנגל שרוף",
+    "blurb": "סיפור אנימציה: בעיר הזו הבשר תמיד פחם או נא. עד שמגיע שכן עם מדחום בשר דיגיטלי של TempPro, שקורא טמפרטורה תוך שניות.",
+    "date": "2026-12-19",
+    "items": [
+      {
+        "n": 1,
+        "label": "מדחום בשר TempPro",
+        "slug": "temppro-tempswift-instant-read-meat-thermometer"
+      }
+    ],
+    "fallbackCategory": "kitchen"
+  },
+  {
     "slug": "kolav",
     "title": "הבגדים שבורחים מהקולבים",
     "blurb": "סיפור אנימציה: בעיר הזו הבגדים בורחים כל לילה מהארון. מה שעוצר אותם: 50 קולבי קטיפה דקים נגד החלקה של Amazon Basics.",
