@@ -803,3 +803,19 @@
 .he-faq p { margin-top: var(--space-xs); line-height: var(--lh-normal); }
 .he-picks__title { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-sm); margin: var(--space-lg) 0 var(--space-sm); font-size: var(--fs-h4, 1.2rem); }
 .he-picks__title a { font-size: var(--fs-body-sm); font-weight: 400; color: var(--color-coral); }
+
+/* One-product video page: photo + name + Amazon button on the first phone screen */
+.video-solo { max-width: 560px; padding-top: var(--space-md); text-align: center; }
+.video-solo__title { font-size: clamp(1.25rem, 5vw, 1.9rem); line-height: 1.25; margin: var(--space-2xs, 6px) 0 var(--space-sm); }
+.video-solo__photo { display: block; background: #fff; border: 1px solid var(--color-border); border-radius: 18px; overflow: hidden; }
+.video-solo__photo img { display: block; width: 100%; height: min(38vh, 360px); object-fit: contain; }
+.video-solo__name { font-size: 1.15rem; margin: var(--space-sm) 0 4px; }
+.video-solo__desc { color: var(--color-text-dim); margin: 0 0 var(--space-sm); }
+.video-solo__cta { min-height: 56px; font-size: 1.1rem; }
+.video-solo__note { margin-top: var(--space-xs); font-size: var(--fs-body-sm); color: var(--color-text-dim); }
+.video-solo__note a { text-decoration: underline; text-underline-offset: 3px; }
+.video-more-list { list-style: none; padding: 0; margin: var(--space-md) 0; display: grid; gap: var(--space-xs); grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
+.video-more { display: flex; align-items: center; gap: 14px; padding: 10px; background: var(--color-surface, #fff); border: 1px solid var(--color-border); border-radius: 14px; }
+.video-more img { width: 76px; height: 76px; object-fit: contain; background: #fff; border-radius: 10px; flex: none; }
+.video-more strong, .video-more small { display: block; }
+.video-more small { color: var(--color-text-dim); }

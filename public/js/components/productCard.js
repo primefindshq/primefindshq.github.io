@@ -1,4 +1,4 @@
-import { formatPrice, renderStars, escapeHtml } from '../core/utils.js';
+import { escapeHtml } from '../core/utils.js';
 import { affiliateLinkMarkup } from '../core/affiliate.js';
 
 /**
@@ -7,7 +7,7 @@ import { affiliateLinkMarkup } from '../core/affiliate.js';
  * products, search results) — never hand-duplicated per section.
  */
 // Unique ids per rendered card (the server-rendered cards use a "pc" prefix), so the
-// link can be named by the product title and described by the blurb, price and rating.
+// link can be named by the product title and described by the blurb.
 let cardSeq = 0;
 
 const CATEGORY_NAMES = {
@@ -21,7 +21,7 @@ export function productCardMarkup(product) {
 
   return `
     <article class="product-card" data-reveal>
-      <a class="product-card-link" href="/product/${product.slug}/" aria-labelledby="${cid}-name" aria-describedby="${cid}-desc ${cid}-meta">
+      <a class="product-card-link" href="/product/${product.slug}/" aria-labelledby="${cid}-name" aria-describedby="${cid}-desc">
         <div class="product-card__media">
           <img src="${product.thumb || product.image}" alt="${escapeHtml(product.name)}" loading="lazy" width="800" height="800"
                style="view-transition-name: product-photo-${product.slug}"
@@ -31,10 +31,6 @@ export function productCardMarkup(product) {
           <span class="product-card__category">${escapeHtml(CATEGORY_NAMES[product.category] || product.category.replace('-', ' '))}</span>
           <h3 class="product-card__name" id="${cid}-name">${escapeHtml(product.name)}</h3>
           <p class="product-card__desc visually-line-clamp-2" id="${cid}-desc">${escapeHtml(product.shortDescription)}</p>
-          <div class="product-card__meta" id="${cid}-meta">
-            <span class="product-card__price">${formatPrice(product.price, product.currency)}</span>
-            ${renderStars(product.rating, product.reviewCount)}
-          </div>
         </div>
       </a>
       <div class="product-card__cta">

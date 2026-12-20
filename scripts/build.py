@@ -20,6 +20,7 @@ easy to read end to end. When this project migrates to Next.js, each
 `render_*` function below maps almost 1:1 onto a React page/layout
 component, and data/*.json becomes the seed for a real database.
 """
+import re
 import html
 import json
 import math
@@ -55,6 +56,7 @@ def render_analytics_head(site):
         return ""
     host = site["url"].split("//", 1)[-1].strip("/")
     return ('<script>window.__PRIME_FINDS_ANALYTICS_CONFIG={provider:"umami"};</script>'
+            f'<script>window.__PF_SOURCE_TAGS={json.dumps({k: v for k, v in (site.get("sourceTags") or {}).items() if v})};</script>'
             f'<script defer src="https://cloud.umami.is/script.js" data-website-id="{esc(website_id)}" data-domains="{esc(host)}"></script>')
 
 
@@ -161,7 +163,15 @@ def esc(value):
     return html.escape(str(value), quote=True)
 
 
+# Amazon's program policies (14.4.2026, "Links on Your Site") allow prices only when Amazon serves
+# them or they come from its API, and bar its star ratings. site-config "showPrices": true turns
+# both back on, once the data really comes from the API.
+SHOW_PRICES = False
+
+
 def format_price(price, currency="USD"):
+    if not SHOW_PRICES:
+        return "למחיר העדכני"
     if price is None:
         return "לבדיקת מחיר"
     symbol = {"USD": "$", "EUR": "€", "GBP": "£"}.get(currency, currency + " ")
@@ -169,6 +179,8 @@ def format_price(price, currency="USD"):
 
 
 def render_stars(rating, review_count=None):
+    if not SHOW_PRICES:
+        return ""
     rating = rating or 0
     full = round(rating)
     stars = ""
@@ -557,6 +569,14 @@ def product_index_label(product):
 _CARD_SEQ = 0
 
 
+def render_card_meta(product, cid):
+    if not SHOW_PRICES:
+        return ""
+    return (f'<div class="product-card__meta" id="{cid}-meta"><span class="product-card__price">'
+            f'{format_price(product["price"], product["currency"])}</span>'
+            f'{render_stars(product["rating"], product["reviewCount"])}</div>')
+
+
 def render_product_card(product, reveal=True, reveal_delay=0, morph=False, eager=False):
     # Every card gets unique ids so its link can be named by the product title and
     # described by the blurb, price and rating (a product can appear twice on the
@@ -580,7 +600,7 @@ def render_product_card(product, reveal=True, reveal_delay=0, morph=False, eager
     morph_style = f' style="view-transition-name: product-photo-{product["slug"]}"' if morph else ""
     return f"""
 <article class="product-card" {reveal_attr}>
-  <a class="product-card-link" href="/product/{product['slug']}/" aria-labelledby="{cid}-name" aria-describedby="{cid}-desc {cid}-meta">
+  <a class="product-card-link" href="/product/{product['slug']}/" aria-labelledby="{cid}-name" aria-describedby="{cid}-desc{f' {cid}-meta' if SHOW_PRICES else ''}">
     <div class="product-card__media">
       <img src="{product.get('thumb', product['image'])}" alt="{esc(product['name'])}" loading="{'eager' if eager else 'lazy'}" width="800" height="800"{morph_style}
            onerror="this.onerror=null;this.src='/assets/images/fallback.svg';" />
@@ -589,10 +609,7 @@ def render_product_card(product, reveal=True, reveal_delay=0, morph=False, eager
       <span class="product-card__category">{esc(category_label(product['category']))}</span>
       <h3 class="product-card__name" id="{cid}-name">{esc(product['name'])}</h3>
       <p class="product-card__desc visually-line-clamp-2" id="{cid}-desc">{esc(product['shortDescription'])}</p>
-      <div class="product-card__meta" id="{cid}-meta">
-        <span class="product-card__price">{format_price(product['price'], product['currency'])}</span>
-        {render_stars(product['rating'], product['reviewCount'])}
-      </div>
+      {render_card_meta(product, cid)}
     </div>
   </a>
   <div class="product-card__cta">
@@ -650,6 +667,16 @@ def render_collection_tile(collection):
 # Base HTML document
 # --------------------------------------------------------------------------
 
+# The Instagram bio link opens the homepage (it can only be changed from the phone). Whoever comes
+# from a video wants that video's product, so they go on to /v/ once; inside the site "home" works as usual.
+SOCIAL_HOME_JUMP = (
+    '<script>(function(){try{var q=new URLSearchParams(location.search),r=document.referrer,'
+    's=q.get("utm_source")||(/^https?:[/][/]([^/]*[.])?instagram[.]com/.test(r)?"ig":/^https?:[/][/]([^/]*[.])?tiktok[.]com/.test(r)?"tiktok":"");'
+    'if((s==="ig"||s==="tiktok")&&!sessionStorage.getItem("pf-jump")){sessionStorage.setItem("pf-jump","1");'
+    'q.set("utm_source",s);location.replace("/v/?"+q)}}catch(e){}})();</script>'
+)
+
+
 def base_page(site, *, title, description, canonical_path, og_image=None, body_html, active_nav=None, page_scripts=None, extra_head="", show_intro=False, lang=None):
     css_links = "\n  ".join(f'<link rel="stylesheet" href="{href}" />' for href in CSS_FILES)
     canonical_url = site["url"].rstrip("/") + canonical_path
@@ -666,6 +693,7 @@ def base_page(site, *, title, description, canonical_path, og_image=None, body_h
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  {SOCIAL_HOME_JUMP if canonical_path == "/" else ""}
   <meta name="p:domain_verify" content="b39d8ea156a82de56d39bfc2ed4cd607" />
   {verification_meta}
   {render_analytics_head(site)}
@@ -720,7 +748,7 @@ def base_page(site, *, title, description, canonical_path, og_image=None, body_h
 # Homepage
 # --------------------------------------------------------------------------
 
-GIFT_BUDGETS = [("עד 25 דולר", 25), ("עד 50 דולר", 50), ("עד 100 דולר", 100)]
+GIFT_BUDGETS = [("מתנות עד 25 דולר", "/guides/gifts-under-25/"), ("מתנות עד 50 דולר", "/guides/gifts-under-50/")]
 GIFT_INTERESTS = [
     ("לאוהבי בישול", "kitchen"), ("לילדים", "kids"), ("לבעלי חיות", "pets"),
     ("לגיימרים", "gaming"), ("לחובבי טכנולוגיה", "tech"), ("לאוהבי טבע וספורט", "outdoors"),
@@ -732,8 +760,8 @@ def render_gift_guide(heading_tag="h2", title="מוצאים מתנה מהר"):
     """Budget + interest shortcuts. Budgets open the Gifts grid pre-filtered by
     max price (category.js reads ?max=); interests open the matching category."""
     budgets = "".join(
-        f'<a class="gift-guide__budget" href="/category/gifts/?max={amount}">{esc(label)}</a>'
-        for label, amount in GIFT_BUDGETS
+        f'<a class="gift-guide__budget" href="{url}">{esc(label)}</a>'
+        for label, url in GIFT_BUDGETS
     )
     interests = "".join(
         f'<a class="gift-guide__interest" href="/category/{slug}/">'
@@ -851,7 +879,7 @@ def render_homepage(site, categories, products, counts, collections=(), videos=(
       <dl class="hero__stats hero-enter hero-enter--4">
         <div><dt>מוצרים בקטלוג</dt><dd>{len(products):,}</dd></div>
         <div><dt>מדריכי מתנות</dt><dd>{len(guides)}</dd></div>
-        <div><dt>דירוג ממוצע</dt><dd>{avg_rating:.1f}<span aria-hidden="true">★</span></dd></div>
+        {f'<div><dt>דירוג ממוצע</dt><dd>{avg_rating:.1f}<span aria-hidden="true">★</span></dd></div>' if SHOW_PRICES else ''}
       </dl>
     </div>
     <div class="hero-reel" aria-label="מוצרים מהקטלוג">{reel_html}</div>
@@ -1040,21 +1068,6 @@ def render_category_page(site, category, all_categories, category_products):
       <details class="filters-more" open data-filters-more>
       <summary class="filters-more__toggle">סינון</summary>
       {subcategory_group}
-      <div class="filter-group" role="group" aria-labelledby="filter-rating-title">
-        <h2 class="filter-group__title" id="filter-rating-title">דירוג</h2>
-        <div class="filter-chips">
-          <button type="button" class="chip" data-filter-rating="4.5" aria-pressed="false">4.5+<span class="sr-only"> כוכבים ומעלה</span></button>
-          <button type="button" class="chip" data-filter-rating="4" aria-pressed="false">4.0+<span class="sr-only"> כוכבים ומעלה</span></button>
-          <button type="button" class="chip" data-filter-rating="3.5" aria-pressed="false">3.5+<span class="sr-only"> כוכבים ומעלה</span></button>
-        </div>
-      </div>
-      <div class="filter-group" role="group" aria-labelledby="filter-price-title">
-        <h2 class="filter-group__title" id="filter-price-title">מחיר (דולר)</h2>
-        <div class="filter-price">
-          <div class="input-field"><input type="number" min="0" step="any" inputmode="decimal" autocomplete="off" placeholder="מ-" data-filter-min-price aria-label="מחיר מינימלי בדולרים" /></div>
-          <div class="input-field"><input type="number" min="0" step="any" inputmode="decimal" autocomplete="off" placeholder="עד" data-filter-max-price aria-label="מחיר מקסימלי בדולרים" /></div>
-        </div>
-      </div>
       <div class="filter-group" role="group" aria-labelledby="filter-show-title">
         <h2 class="filter-group__title" id="filter-show-title">הצגה בלבד</h2>
         <label class="filter-checkbox"><input type="checkbox" data-filter-featured /> מומלצים</label>
@@ -1074,9 +1087,6 @@ def render_category_page(site, category, all_categories, category_products):
               <option value="featured">מומלצים</option>
               <option value="trending">חמים</option>
               <option value="newest">החדשים ביותר</option>
-              <option value="price-asc">מחיר: מהנמוך לגבוה</option>
-              <option value="price-desc">מחיר: מהגבוה לנמוך</option>
-              <option value="rating">דירוג</option>
             </select>
           </div>
         </div>
@@ -1194,7 +1204,7 @@ def render_guide_item(n, p, site):
     <span class="guide-item__num">{n:02d}</span>
     <span class="product-card__category">{esc(category_label(p['category']))}{' · ' + esc(p['subcategory']) if p.get('subcategory') else ''}</span>
     <h2 class="guide-item__name"><a href="/product/{p['slug']}/">{esc(p['name'])}</a></h2>
-    <div class="guide-item__meta"><span class="product-card__price">{price}</span>{render_stars(p['rating'], p['reviewCount'])}</div>
+    {f'<div class="guide-item__meta"><span class="product-card__price">{price}</span>{render_stars(p["rating"], p["reviewCount"])}</div>' if SHOW_PRICES else ''}
     <p class="guide-item__why"><strong>למה זה כאן:</strong> {esc(p['whyWeLikeIt'])} {esc(p['shortDescription'])}</p>
     <div class="guide-item__cta">
       <a class="btn btn--primary" data-affiliate-link data-product-slug="{p['slug']}" aria-label="בדיקת מחיר באמזון: {esc(p['name'])} (נפתח בלשונית חדשה)">בדיקת מחיר באמזון {CHEVRON_ICON}</a>
@@ -1225,7 +1235,7 @@ def render_guide_page(site, guide, guides):
   <span class="eyebrow">מדריך מתנות · עודכן {esc(updated)}</span>
   <h1 class="section-title guide-hero__title">{esc(guide['title'])}</h1>
   <div class="guide-hero__intro">{intro}</div>
-  <p class="guide-hero__facts tag-mono">{len(items)} מוצרים · {esc(price_range)} · המחירים נבדקו באמזון ארה״ב</p>
+  <p class="guide-hero__facts tag-mono">{len(items)} מוצרים{f' · {esc(price_range)}' if SHOW_PRICES else ''} · המחיר העדכני מופיע באמזון</p>
   <nav class="video-jump" aria-label="מעבר למוצר">{jump}</nav>
 </section>
 <section class="section container">
@@ -1281,7 +1291,7 @@ def render_guides_index(site, guides):
   {render_breadcrumbs([("דף הבית", "/"), ("מדריכי מתנות", None)])}
   <span class="eyebrow">רעיונות למתנה</span>
   <h1 class="section-title" style="font-size: var(--fs-display-lg);">מדריכי מתנות</h1>
-  <p class="category-hero__desc">רשימות קצרות ונבחרות לכל אדם ולכל תקציב. כל מוצר הוא מוצר אמיתי מאמזון עם דירוג גבוה, והמחירים נבדקים באמזון ארה״ב.</p>
+  <p class="category-hero__desc">רשימות קצרות ונבחרות לכל אדם ולכל תקציב. כל מוצר הוא מוצר אמיתי מאמזון, והמחיר העדכני מופיע בעמוד שלו שם.</p>
   {render_gift_guide(heading_tag="h2", title="קונים לפי תקציב או תחום עניין")}
 </section>
 <section class="section container">
@@ -1354,7 +1364,7 @@ def render_hebrew_page(site, guides):
 <section class="page-hero container he-page">
   <span class="eyebrow">מדריך קצר</span>
   <h1 class="section-title" style="font-size: var(--fs-display-lg);">איך קונים מאמזון לישראל</h1>
-  <p class="category-hero__desc">כל מוצר באתר הוא מוצר אמיתי מאמזון ארה״ב עם דירוג גבוה, והמחירים מוצגים בדולרים. כך זה עובד:</p>
+  <p class="category-hero__desc">כל מוצר באתר הוא מוצר אמיתי מאמזון ארה״ב. כך זה עובד:</p>
 </section>
 <section class="section container he-page">
   <ol class="he-steps">
@@ -1401,7 +1411,39 @@ def render_video_list(videos, current_slug=None):
     return f'<ul class="video-list">{rows}</ul>'
 
 
+def render_single_video_body(site, video, videos, eyebrow):
+    """One-product video: photo, name and the Amazon button fit the first phone screen."""
+    item = video["items"][0]
+    p = item["product"]
+    photo = p.get("medium") or p.get("thumb", p["image"])
+    others = "".join(
+        f'<li><a class="video-more" href="/v/{v["slug"]}/"><img src="{v["items"][0]["product"].get("thumb", v["items"][0]["product"]["image"])}" alt="" loading="lazy" width="200" height="200" />'
+        f'<span><strong>{esc(v["items"][0]["label"])}</strong><small>{esc(v["title"])}</small></span></a></li>'
+        for v in videos if v["slug"] != video["slug"]
+    )
+    return f"""
+<section class="container video-solo">
+  <span class="eyebrow">{esc(eyebrow)}</span>
+  <h1 class="video-solo__title">{esc(video['title'])}</h1>
+  <a class="video-solo__photo" href="/product/{p['slug']}/" tabindex="-1" aria-hidden="true"><img src="{photo}" alt="" width="800" height="800" fetchpriority="high" onerror="this.onerror=null;this.src='/assets/images/fallback.svg';" /></a>
+  <div class="video-solo__body">
+    <h2 class="video-solo__name">{esc(p['name'])}</h2>
+    <p class="video-solo__desc">{esc(p['shortDescription'])}</p>
+    <a class="btn btn--primary btn--full video-solo__cta" data-affiliate-link data-product-slug="{p['slug']}" aria-label="למחיר באמזון: {esc(p['name'])} (נפתח בלשונית חדשה)">למחיר באמזון {CHEVRON_ICON}</a>
+    <p class="video-solo__note">קישור שותפים: אם תקנו, ייתכן שנקבל עמלה, בלי תוספת למחיר שלכם. <a href="/product/{p['slug']}/">עוד על המוצר</a> · <a href="/he/free-shipping/">משלוח לישראל</a></p>
+  </div>
+</section>
+<section class="section container">
+  <h2 class="section-title">מהסרטונים הקודמים</h2>
+  <ul class="video-more-list">{others}</ul>
+  {render_affiliate_note(site)}
+</section>
+"""
+
+
 def render_video_body(site, video, videos, eyebrow):
+    if len(video["items"]) == 1:
+        return render_single_video_body(site, video, videos, eyebrow)
     jump = "".join(f'<a class="video-jump__num" href="#n{i["n"]}">{i["n"]}</a>' for i in video["items"])
     cards = "".join(
         f"""
@@ -1537,11 +1579,8 @@ def render_product_page(site, product, category, related_products, featured_in=(
         <span class="product-detail__category">{esc(category_label(product['category']))}{' · ' + esc(product['subcategory']) if product.get('subcategory') else ''}</span>
       </div>
       <h1 class="product-detail__title pd-enter pd-enter--2">{esc(product['name'])}</h1>
-      <div class="product-detail__meta-row pd-enter pd-enter--3">
-        <span class="product-detail__price">{format_price(product['price'], product['currency'])}</span>
-        {render_stars(product['rating'], product['reviewCount'])}
-      </div>
-      {f'<p class="product-detail__price-note pd-enter pd-enter--3">המחיר נבדק ב-{esc(format_date_long(product["updatedAt"][:10]))} באמזון ארה״ב, לפני משלוח ומיסים לישראל. המחירים משתנים, אז כדאי לבדוק את המחיר העדכני באמזון.</p>' if product.get('price') is not None and product.get('updatedAt') else ''}
+      {f'<div class="product-detail__meta-row pd-enter pd-enter--3"><span class="product-detail__price">{format_price(product["price"], product["currency"])}</span>{render_stars(product["rating"], product["reviewCount"])}</div>' if SHOW_PRICES else ''}
+      {f'<p class="product-detail__price-note pd-enter pd-enter--3">המחיר נבדק ב-{esc(format_date_long(product["updatedAt"][:10]))} באמזון ארה״ב, לפני משלוח ומיסים לישראל. המחירים משתנים, אז כדאי לבדוק את המחיר העדכני באמזון.</p>' if SHOW_PRICES and product.get('price') is not None and product.get('updatedAt') else ''}
       {f'<p class="product-detail__stock-note pd-enter pd-enter--3">{STOCK_NOTES.get(product.get("unavailableReason"), STOCK_NOTES[None])}</p>' if product.get('availability') == 'unavailable' else ''}
       {f'<p class="product-detail__ship-note pd-enter pd-enter--3"><span aria-hidden="true">✓</span> בבדיקה שלנו ב-{esc(format_date_long(product["availabilityCheckedAt"][:10]))}, אמזון הציעה משלוח של המוצר לישראל.</p>' if product.get('availabilityCheckedAt') and product.get('availability') != 'unavailable' else ''}
       <div class="cta-panel pd-enter pd-enter--3">
@@ -1583,7 +1622,7 @@ def render_product_page(site, product, category, related_products, featured_in=(
     # shown on the page but not marked up as this site's aggregateRating.
     if product.get("brand"):
         ld_json["brand"] = {"@type": "Brand", "name": product["brand"]}
-    if product.get("price") is not None:
+    if SHOW_PRICES and product.get("price") is not None:
         ld_json["offers"] = {
             "@type": "Offer",
             "price": product["price"],
@@ -1596,7 +1635,7 @@ def render_product_page(site, product, category, related_products, featured_in=(
     if yt:
         video_ld = {
             "@context": "https://schema.org", "@type": "VideoObject", "name": yt["title"],
-            "description": f"מה כתוב באמזון על {product['name']}, הדירוג והמחיר.",
+            "description": f"מה כתוב באמזון על {product['name']}, ומה כדאי לדעת.",
             "thumbnailUrl": f"https://i.ytimg.com/vi/{yt['id']}/hqdefault.jpg", "uploadDate": yt["uploadDate"],
             "duration": yt["duration"], "embedUrl": f"https://www.youtube.com/embed/{yt['id']}",
             "contentUrl": f"https://www.youtube.com/watch?v={yt['id']}",
@@ -1605,9 +1644,9 @@ def render_product_page(site, product, category, related_products, featured_in=(
 
     # The snippet Google shows: what it is, then the checked price and Amazon rating.
     meta_bits = [product["shortDescription"].rstrip(".") + "."]
-    if product.get("price") is not None:
+    if SHOW_PRICES and product.get("price") is not None:
         meta_bits.append(f"{format_price(product['price'], product['currency'])} באמזון")
-    if product.get("rating") and product.get("reviewCount"):
+    if SHOW_PRICES and product.get("rating") and product.get("reviewCount"):
         meta_bits.append(f"דירוג {product['rating']:.1f}/5 מתוך {product['reviewCount']:,} ביקורות")
     meta_desc = meta_bits[0] + (" " + ", ".join(meta_bits[1:]) + "." if len(meta_bits) > 1 else "")
 
@@ -1757,10 +1796,12 @@ def render_cookie_page(site):
     lead = f"<p>העמוד הזה מסביר מה {n} שומר במכשיר שלכם ואילו צדדים שלישיים מעורבים כשאתם משתמשים באתר.</p>"
     sections = f"""
     <h2>בקצרה</h2>
-    <p>האתר לא מגדיר עוגיות משלו ולא משתמש בעוגיות פרסום או במעקב פרסומי. ספירת הביקורים והקליקים נעשית ב-Umami, שירות אנליטיקה שלא משתמש בעוגיות ולא מזהה אתכם. בדפדפן נשמרת העדפה קטנה בלבד, ולכן אין באנר הסכמה לעוגיות.</p>
+    <p>האתר לא מגדיר עוגיות משלו ולא משתמש בעוגיות פרסום או במעקב פרסומי. ספירת הביקורים והקליקים נעשית ב-Umami, שירות אנליטיקה שלא משתמש בעוגיות ולא מזהה אתכם. בדפדפן נשמרים רק פרטים קטנים שמופיעים למטה, ולכן אין באנר הסכמה לעוגיות.</p>
 
     <h2>מה נשמר בדפדפן</h2>
     <dl class="legal-list">
+      <dt><code>pf-src</code>, <code>pf-jump</code> &middot; session storage</dt>
+      <dd>זוכר מאיפה הגעתם לאתר (למשל אינסטגרם) עד שסוגרים את הלשונית, כדי שנדע איזה עמוד שלנו מביא קוראים. לא מזהה אתכם.</dd>
       <dt><code>pf-a11y</code> &middot; local storage</dt>
       <dd>זוכר את בחירות הנגישות שלכם. נוצר רק אם שיניתם אחת מהן, ונמחק באיפוס או בניקוי נתוני הדפדפן. המידע לא נשלח אלינו או לצד שלישי.</dd>
     </dl>
@@ -1806,8 +1847,8 @@ def render_affiliate_disclosure_page(site):
     <h2>מה זה לא משנה</h2>
     <p>{n} הוא אתר עצמאי, <strong>אינו קשור לאמזון, אינו מטעמה ואינו ממומן על ידה</strong> או על ידי מותג אחר שמוזכר באתר, אלא אם נכתב אחרת במפורש. עמלה לא משנה את המחיר שאתם משלמים.</p>
 
-    <h2>מחירים, דירוגים ומשלוח לישראל</h2>
-    <p>המחירים מוצגים בדולרים לפי אמזון ארה״ב ואינם כוללים משלוח, מע״מ או מכס. מחירים, זמינות, משלוחים וביקורות משתנים. לא כל מוצר נשלח לישראל, ומוצרים חשמליים עשויים להתאים למתח 120 וולט בלבד. הדירוגים נלקחו מאמזון כשהמוצר נוסף לאתר וייתכן שהשתנו. יש לבדוק את הפרטים העדכניים באמזון לפני קנייה.</p>
+    <h2>מחירים ומשלוח לישראל</h2>
+    <p>המחיר והזמינות העדכניים מופיעים רק באמזון, ולכן אנחנו לא מציגים אותם כאן. למחיר שם עשויים להתווסף משלוח, מע״מ או מכס. לא כל מוצר נשלח לישראל, ומוצרים חשמליים עשויים להתאים למתח 120 וולט בלבד. יש לבדוק את הפרטים העדכניים באמזון לפני קנייה.</p>
     {render_contact_paragraph(site, "שאלות על קישור או על הגילוי הזה? ")}
 """
     return render_legal_page(
@@ -1868,7 +1909,7 @@ def render_terms_page(site):
     <p>{n} הוא אתר עצמאי לגילוי מוצרים. הוא לא חנות ולא מוכר. הוא לא מוכר מוצרים, לא גובה תשלום, לא שולח סחורה ולא מטפל בהחזרות, אחריות או שירות לקוחות. כל רכישה נעשית באתר של המוכר, בדרך כלל אמזון, והיא עניין בינכם לבינו. האתר אינו קשור לאמזון ואינו מטעמה.</p>
 
     <h2>מידע על מוצרים</h2>
-    <p>שמות, תיאורים, דירוגים, תמונות וקישורים מוצגים לצורך מידע, והתיאורים תורגמו ונכתבו על בסיס הדף באמזון. מחירים, זמינות, מפרטים, משלוחים ותאימות, כולל משלוח לישראל והתאמה למתח החשמל בישראל, נקבעים על ידי המוכרים ועשויים להשתנות. יש לוודא את הפרטים באתר המוכר לפני קנייה.</p>
+    <p>שמות, תיאורים, תמונות וקישורים מוצגים לצורך מידע, והתיאורים תורגמו ונכתבו על בסיס הדף באמזון. מחירים, זמינות, מפרטים, משלוחים ותאימות, כולל משלוח לישראל והתאמה למתח החשמל בישראל, נקבעים על ידי המוכרים ועשויים להשתנות. יש לוודא את הפרטים באתר המוכר לפני קנייה.</p>
 
     <h2>קישורי שותפים</h2>
     <p>הרבה מהקישורים הם קישורי שותפים, וייתכן שנקבל עמלה אם תקנו דרכם, בלי עלות נוספת עבורכם. ראו <a href="/affiliate-disclosure.html">גילוי נאות</a>.</p>
@@ -2029,7 +2070,21 @@ def add_medium_photo(p, src, Image):
         return
 
 
+AFFILIATE_URLS = {}
+
+
+def with_static_links(page):
+    """Amazon buttons work from the first paint, before the scripts load (affiliate.js then takes
+    over: click counting and the source's tracking ID). Used on the pages visitors land on."""
+    def fill(m):
+        url = AFFILIATE_URLS.get(m.group(1))
+        return m.group(0) + (f' href="{esc(url)}" target="_blank" rel="noopener sponsored nofollow"' if url else "")
+    return re.sub(r'data-affiliate-link data-product-slug="([^"]+)"', fill, page)
+
+
 def write_file(path, content):
+    if content.startswith("<!doctype") and re.search(r"[\\/]public[\\/](v|product)[\\/]", path):
+        content = with_static_links(content)
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "w", encoding="utf-8") as f:
         f.write(content)
@@ -2039,6 +2094,9 @@ def main():
     global _ALL_CATEGORIES, _ALL_COUNTS
     site, categories, products = load_data()
     _ALL_CATEGORIES = categories
+    global SHOW_PRICES
+    SHOW_PRICES = bool(site.get("showPrices"))
+    AFFILIATE_URLS.update({p["slug"]: p["affiliateUrl"] for p in products if p.get("affiliateUrl")})
 
     published = [p for p in products if p.get("published")]
     add_card_thumbs(published)
@@ -2054,7 +2112,20 @@ def main():
     client_fields = ("id", "name", "slug", "category", "subcategory", "secondaryCategories", "shortDescription",
                      "tags", "image", "thumb", "price", "currency", "rating", "reviewCount", "affiliateUrl",
                      "featured", "trending", "published", "createdAt", "availability")
+    if not SHOW_PRICES:
+        client_fields = tuple(k for k in client_fields if k not in ("price", "currency", "rating", "reviewCount"))
     snapshot = [{k: p[k] for k in client_fields if k in p} for p in published]
+    for row, p in zip(snapshot, published):
+        row["pop"] = round(popularity(p), 2)  # ready-made sort key, so the raw numbers stay out of the browser
+    # Amazon IDs travel to the browser only when there are per-source tracking IDs to build links with
+    # (js/core/source.js); without them every button keeps its Amazon short link.
+    source_tags = site.get("sourceTags") or {}
+    if any(source_tags.values()):
+        with open(os.path.join(DATA_DIR, "asin-map.json"), encoding="utf-8") as f:
+            asins = json.load(f)
+        for row in snapshot:
+            if asins.get(row["slug"]):
+                row["asin"] = asins[row["slug"]]
     write_file(os.path.join(PUBLIC_DIR, "data", "products.json"), json.dumps(snapshot, ensure_ascii=False, separators=(",", ":")))
     write_file(os.path.join(PUBLIC_DIR, "data", "categories.json"), json.dumps(categories, indent=2, ensure_ascii=False))
 
@@ -2103,6 +2174,14 @@ def main():
                 os.path.join(PUBLIC_DIR, "v", video["slug"], "index.html"),
                 render_video_page(site, video, videos),
             )
+
+    # A short address to say or write on TikTok, where links can't be clicked: /t -> the newest video.
+    write_file(os.path.join(PUBLIC_DIR, "t", "index.html"),
+               '<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8" /><meta name="robots" content="noindex" />'
+               '<title>המוצר מהסרטון</title><meta name="description" content="המוצר מהסרטון האחרון" />'
+               '<script>location.replace("/v/?utm_source=tiktok&utm_medium=bio")</script>'
+               '<meta http-equiv="refresh" content="1;url=/v/?utm_source=tiktok&amp;utm_medium=bio" /></head>'
+               '<body><h1><a href="/v/?utm_source=tiktok&amp;utm_medium=bio">למוצר מהסרטון</a></h1></body></html>')
 
     # ---- Category pages ----
     for category in categories:

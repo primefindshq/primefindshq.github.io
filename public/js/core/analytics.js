@@ -37,6 +37,8 @@ function dispatch(eventName, payload) {
           product: payload.productSlug,
           category: payload.category,
           source: payload.source,
+          from: payload.from,
+          page: payload.page,
         });
       }
       break;

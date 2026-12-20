@@ -1,6 +1,6 @@
 import { getProducts, getCategories, getCategoryCounts } from '../core/store.js';
 import { searchProducts } from '../core/store.js';
-import { formatPrice, debounce, escapeHtml } from '../core/utils.js';
+import { debounce, escapeHtml } from '../core/utils.js';
 import { track, EVENTS } from '../core/analytics.js';
 import { lockBackground, restoreFocus } from '../core/dialogs.js';
 
@@ -113,7 +113,7 @@ export function initSearchOverlay() {
           <img src="${p.thumb || p.image}" alt="" loading="lazy" width="48" height="48" />
           <span>
             <span class="search-result__name">${escapeHtml(p.name)}</span><br/>
-            <span class="search-result__meta">${escapeHtml(catName[p.category] || p.category)} · ${formatPrice(p.price, p.currency)}</span>
+            <span class="search-result__meta">${escapeHtml(catName[p.category] || p.category)}</span>
           </span>
         </a>`
       )

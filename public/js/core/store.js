@@ -91,10 +91,9 @@ export async function getLatestProducts(limit = 8) {
 }
 
 /** Sort a product list. Supports the sort keys used across category pages / "Latest Finds". */
+// The score is computed at build time (popularity() in scripts/build.py).
 function popularity(p) {
-  const score = (p.rating || 0) * Math.log10((p.reviewCount || 0) + 10);
-  // Products Amazon can't currently sell to Israel sink to the end (mirrors build.py).
-  return p.availability === 'unavailable' ? score - 100 : score;
+  return p.pop || 0;
 }
 
 export function sortProducts(products, sortKey) {
@@ -106,13 +105,6 @@ export function sortProducts(products, sortKey) {
       return list.sort((a, b) => popularity(b) - popularity(a));
     case 'newest':
       return list.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
-    case 'price-asc':
-      // unknown price ("Check price") always sorts last, regardless of direction
-      return list.sort((a, b) => (a.price ?? Infinity) - (b.price ?? Infinity));
-    case 'price-desc':
-      return list.sort((a, b) => (b.price ?? -Infinity) - (a.price ?? -Infinity));
-    case 'rating':
-      return list.sort((a, b) => b.rating - a.rating);
     case 'trending':
       return list.sort((a, b) => Number(b.trending) - Number(a.trending));
     case 'featured':
@@ -208,12 +200,7 @@ export function searchProducts(products, query) {
 export function filterProducts(products, filters) {
   return products.filter((p) => {
     if (filters.categories?.length && !filters.categories.some((c) => isInCategory(p, c))) return false;
-    // a product with no confirmed price can't be verified against a price filter, so it's excluded
-    // rather than guessed at when one is active (it still shows normally with no filter applied).
-    if (filters.minPrice != null && (p.price == null || p.price < filters.minPrice)) return false;
-    if (filters.maxPrice != null && (p.price == null || p.price > filters.maxPrice)) return false;
     if (filters.subcategory && p.subcategory !== filters.subcategory) return false;
-    if (filters.minRating != null && p.rating < filters.minRating) return false;
     if (filters.featuredOnly && !p.featured) return false;
     if (filters.trendingOnly && !p.trending) return false;
     return true;

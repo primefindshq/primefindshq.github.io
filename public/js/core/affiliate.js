@@ -12,6 +12,7 @@
 
 import { track, EVENTS } from './analytics.js';
 import { escapeHtml } from './utils.js';
+import { amazonUrl, getSource } from './source.js';
 
 /**
  * Resolve the URL a "View Product" click should open.
@@ -21,7 +22,7 @@ import { escapeHtml } from './utils.js';
  * ever inventing or guessing a URL.
  */
 export function getProductUrl(product) {
-  return product.affiliateUrl || product.externalUrl || null;
+  return amazonUrl(product);
 }
 
 /**
@@ -54,6 +55,8 @@ export function bindAffiliateLink(anchorEl, product, { source = 'unknown' } = {}
       productName: product.name,
       category: product.category,
       source,
+      from: getSource(),
+      page: location.pathname,
     });
     track(EVENTS.EXTERNAL_LINK_CLICK, { url, source });
   });
