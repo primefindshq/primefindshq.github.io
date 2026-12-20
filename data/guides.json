@@ -49,9 +49,9 @@
       ]
     ],
     "related": [
+      "purim-gifts",
       "gifts-for-kids",
-      "gifts-for-teens",
-      "gifts-under-25"
+      "gifts-for-teens"
     ]
   },
   {
@@ -98,6 +98,115 @@
       "family-board-games",
       "gifts-for-mom",
       "gifts-for-grandparents"
+    ]
+  },
+  {
+    "slug": "purim-gifts",
+    "items": [
+      "phimota-160-party-favors-fidget-toys",
+      "play-doh-36-pack-case-of-colors",
+      "hot-wheels-10-pack-cars",
+      "perryhome-56pc-kids-makeup-set",
+      "meland-doctor-kit-with-puppy",
+      "joyin-6-hand-puppets-working-mouth",
+      "ginsey-spidey-finger-puppets-5",
+      "national-geographic-magic-chemistry-set",
+      "happizza-58mm-button-maker-machine",
+      "leitait-3400-bracelet-making-kit",
+      "stick4ever-jelly-sticker-book",
+      "melissa-and-doug-band-in-a-box",
+      "hedbanz-picture-guessing-game",
+      "big-potato-chicken-vs-hotdog",
+      "flip-7-card-game",
+      "mattel-uno-card-game",
+      "original-slinky-walking-spring-toy",
+      "mr-pen-floral-washi-tape-21-rolls"
+    ],
+    "title": "מתנות והפתעות לפורים",
+    "metaTitle": "מתנות לפורים מאמזון: הפתעות, משחקים ומשלוחי מנות",
+    "metaDescription": "18 רעיונות לפורים 2027 מאמזון: הפתעות קטנות לכיתה ולמשלוחי מנות, איפור לילדים, בובות יד ומשחקים לסעודה. כולל מתי להזמין כדי שיגיע בזמן.",
+    "card": "הפתעות לכיתה, משחקים ותוספות למשלוח מנות.",
+    "intro": [
+      "פורים חל השנה ב-23 במרץ 2027. ריכזנו 18 דברים שמתאימים לחג: הפתעות קטנות לחלוקה בכיתה, איפור ובובות להצגה, יצירה ומשחקים לשולחן הסעודה.",
+      "למשלוחי מנות כדאי להתחיל במארזים שאפשר לחלק: 160 צעצועי פידג׳ט, 36 קופסאות פליי-דו או 10 מכוניות קטנות. קונים מארז אחד, ומוסיפים פריט לכל משלוח.",
+      "משלוח רגיל מאמזון לוקח בדרך כלל כשבועיים, ולכן כדאי להזמין עד סוף פברואר. תחפושות מלאות לא נכנסו לרשימה: המידות האמריקאיות שונות, וקשה להחליף בזמן אם לא מתאים. המחירים בדולרים ואינם כוללים משלוח ומיסים."
+    ],
+    "faqs": [
+      [
+        "מתי להזמין מאמזון לפורים 2027?",
+        "עדיף עד סוף פברואר. פורים חל ב-23 במרץ 2027, ומשלוח רגיל לוקח בדרך כלל כשבועיים. ככה נשאר מרווח לעיכוב."
+      ],
+      [
+        "מה אפשר להוסיף למשלוח מנות לילדים?",
+        "דברים קטנים ממארז גדול: צעצועי פידג׳ט, קופסת פליי-דו, מכונית קטנה או קפיץ. כשיש ילדים מתחת לגיל 3, אל תחלקו פריטים קטנים שאפשר לבלוע."
+      ],
+      [
+        "האיפור לילדים ברשימה יורד בקלות?",
+        "לפי היצרן האיפור נשטף. כדאי לנסות קודם על אזור קטן בעור, יום לפני החג."
+      ],
+      [
+        "המחירים כוללים מע״מ ומשלוח?",
+        "לא. המחירים הם מחירי אמזון ארה״ב בדולרים, לפני משלוח ומיסים. המחיר הסופי מופיע בקופה באמזון."
+      ]
+    ],
+    "related": [
+      "family-board-games",
+      "gifts-for-kids",
+      "gifts-under-25"
+    ]
+  },
+  {
+    "slug": "new-baby-gifts",
+    "items": [
+      "comfy-cubs-muslin-burp-cloths-10",
+      "aden-anais-essentials-muslin-swaddles-4-pack",
+      "infinno-wrist-rattles-foot-finder-socks",
+      "burts-bees-baby-organic-plush-rattle",
+      "halo-sleepsack-cotton-swaddle-baby-blue",
+      "love-to-dream-swaddle-up-1-tog",
+      "baby-einstein-kickin-tunes-play-gym-piano",
+      "blissful-diary-baby-play-gym-6-toys",
+      "sassy-stacks-of-circles-stacking-rings",
+      "move2play-interactive-baby-ball",
+      "razbaby-chompy-silicone-teether",
+      "momcozy-universal-stroller-organizer",
+      "momcozy-purehug-baby-carrier",
+      "philips-avent-natural-bottles-9oz-4",
+      "numnum-pre-spoon-baby-spoons-2",
+      "ezpz-happy-mat-silicone-suction-plate-blue"
+    ],
+    "title": "מתנות ללידה",
+    "metaTitle": "מתנות ללידה מאמזון: 16 רעיונות לתינוק ולהורים",
+    "metaDescription": "16 מתנות ללידה מאמזון: חיתולי טטרה, שקי עטיפה, משטחי פעילות, רעשנים וציוד לעגלה. מה מתאים מהיום הראשון ומה לשמור לגיל חצי שנה.",
+    "card": "מהיום הראשון ועד הטעימות הראשונות.",
+    "intro": [
+      "מתנת לידה טובה היא משהו שההורים באמת ישתמשו בו. ריכזנו 16 מתנות מאמזון, מחיתולי טטרה ועד משטח פעילות עם פסנתר.",
+      "הרשימה מסודרת בערך לפי גיל: בהתחלה דברים לשבועות הראשונים, אחר כך משחק והתפתחות, ובסוף ציוד ליציאה ולהאכלה. כפיות וצלחת מתאימות רק מגיל חצי שנה בערך, אבל הן מתנה טובה לשמור.",
+      "לא בטוחים במידה? חיתולי טטרה, רעשן או ארגונית לעגלה מתאימים כמעט לכולם. המחירים בדולרים ואינם כוללים משלוח ומיסים."
+    ],
+    "faqs": [
+      [
+        "מה מתנה טובה ללידה עד 25 דולר?",
+        "חיתולי גיהוק ממוסלין, סט רעשני יד וגרביים, טבעות השחלה או ארגונית לעגלה. כולם היו מתחת ל-25 דולר בבדיקה האחרונה שלנו, לפני משלוח ומיסים."
+      ],
+      [
+        "איזו מתנה מתאימה כשלא יודעים את מין התינוק?",
+        "רוב הרשימה מתאימה לכולם: חיתולי טטרה, משטח פעילות, טבעות השחלה, בקבוקים ומנשא. כדאי לבדוק את הצבע בעמוד המוצר."
+      ],
+      [
+        "אפשר להשאיר צעצועים או כרית במיטה של תינוק?",
+        "לא. ההמלצה המקובלת היא להשכיב תינוק על הגב, על מזרן יציב ובמיטה ריקה, בלי כריות, שמיכות רכות וצעצועים. צעצועים ומשטחי פעילות הם לזמן ערות ובהשגחה."
+      ],
+      [
+        "המחירים כוללים מע״מ ומשלוח?",
+        "לא. המחירים הם מחירי אמזון ארה״ב בדולרים, לפני משלוח ומיסים. המחיר הסופי מופיע בקופה באמזון."
+      ]
+    ],
+    "article": "baby",
+    "related": [
+      "gifts-for-mom",
+      "gifts-for-dad",
+      "gifts-under-25"
     ]
   },
   {
@@ -222,9 +331,9 @@
       ]
     ],
     "related": [
+      "new-baby-gifts",
       "gifts-for-her",
-      "gifts-under-25",
-      "gifts-under-50"
+      "gifts-under-25"
     ]
   },
   {
@@ -638,6 +747,7 @@
       ]
     ],
     "related": [
+      "purim-gifts",
       "gifts-for-teens",
       "family-board-games"
     ]

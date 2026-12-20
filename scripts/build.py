@@ -1091,6 +1091,10 @@ def render_category_page(site, category, all_categories, category_products):
     </div>
   </div>
 </section>
+<section class="section container" aria-labelledby="category-read">
+  <h2 class="section-title" id="category-read">לפני שמזמינים מאמזון</h2>
+  <div class="he-guides">{articles_he.links_for_category(category['slug'])}</div>
+</section>
 """
 
     # Only the first page of cards is in the HTML, so the full list is also given as an
@@ -1234,7 +1238,7 @@ def render_guide_page(site, guide, guides):
 </section>
 <section class="section container" aria-labelledby="before-order">
   <h2 class="section-title" id="before-order">לפני שמזמינים מתנה מאמזון</h2>
-  <div class="he-guides"><a class="he-guide" href="/he/free-shipping/"><span>משלוח חינם לישראל: מה התנאים</span></a><a class="he-guide" href="/he/vat-customs/"><span>מתי משלמים מע״מ על ההזמנה</span></a><a class="he-guide" href="/he/tracking/"><span>איך עוקבים אחרי המשלוח</span></a><a class="he-guide" href="/he/returns/"><span>ואם המתנה לא מתאימה: החזרות</span></a></div>
+  <div class="he-guides">{articles_he.links_for_guide(guide)}<a class="he-guide" href="/he/free-shipping/"><span>משלוח חינם לישראל: מה התנאים</span></a><a class="he-guide" href="/he/vat-customs/"><span>מתי משלמים מע״מ על ההזמנה</span></a><a class="he-guide" href="/he/tracking/"><span>איך עוקבים אחרי המשלוח</span></a><a class="he-guide" href="/he/returns/"><span>ואם המתנה לא מתאימה: החזרות</span></a></div>
 </section>
 <section class="section container">
   <span class="eyebrow">עוד רעיונות</span>

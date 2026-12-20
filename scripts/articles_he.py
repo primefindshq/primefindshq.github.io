@@ -105,7 +105,7 @@ ARTICLES = [
     },
     {
         "slug": "what-to-buy",
-        "updated": "2026-12-16",
+        "updated": "2026-12-20",
         "title": "מה כדאי לקנות באמזון: המוצרים שהכי שווה להזמין לישראל",
         "h1": "מה כדאי לקנות באמזון",
         "metaTitle": "מה כדאי לקנות באמזון: מוצרים שווים עם משלוח לישראל",
@@ -116,8 +116,8 @@ ARTICLES = [
 <ul>
 <li><strong>מותגים מוכרים:</strong> OXO, Melissa &amp; Doug, LEGO, CeraVe, Stanley ועוד. בארץ הם בדרך כלל יקרים בהרבה, אם בכלל אפשר למצוא אותם.</li>
 <li><strong><a href="/guides/family-board-games/">משחקי קופסה וקלפים</a>:</strong> מבחר גדול ומחירים טובים. רובם באנגלית, וזה מצוין בדף המוצר.</li>
-<li><strong>מוצרים קטנים לבית ולמטבח:</strong> כלים, ארגוניות ואביזרים. הם קלים, זולים במשלוח ובדרך כלל זכאים למשלוח חינם.</li>
-<li><strong>צעצועים ומוצרי תינוקות</strong> של מותגים מוכרים.</li>
+<li><strong><a href="/he/new-home/">מוצרים קטנים לבית ולמטבח</a>:</strong> כלים, ארגוניות ואביזרים. הם קלים, זולים במשלוח ובדרך כלל זכאים למשלוח חינם.</li>
+<li><strong>צעצועים ו<a href="/he/baby/">מוצרי תינוקות</a></strong> של מותגים מוכרים.</li>
 </ul>"""),
             ("ממה כדאי להיזהר", """
 <ul>
@@ -363,6 +363,133 @@ ARTICLES = [
             ("למה אמזון מראה לי שהמוצר לא נשלח לישראל?", "חלק מהמוצרים לא נשלחים לישראל, בגלל המוכר או סוג המוצר. בדקו קודם שכתובת המשלוח בראש העמוד היא בישראל, ואז חפשו צבע אחר, מוכר אחר או מוצר דומה."),
         ],
     },
+    {
+        "slug": "baby",
+        "updated": "2026-12-20",
+        "categories": ["kids"],
+        "title": "מוצרים לתינוק מאמזון: מה כדאי להזמין ומה עדיף לקנות בארץ",
+        "h1": "מוצרים לתינוק מאמזון",
+        "metaTitle": "מוצרים לתינוק מאמזון: מה כדאי להזמין לישראל ומה לא",
+        "metaDescription": "אילו מוצרי תינוקות שווה להזמין מאמזון לישראל, מה עדיף לקנות בארץ, מתי להזמין לפני הלידה, ואיך ממירים אונקיות, פאונד ומעלות פרנהייט.",
+        "lead": "חיתולי טטרה, בקבוקים, נשכנים וצעצועי התפתחות הם קלים, לא צריכים חשמל, ורבים מהם נשלחים לישראל. כיסא בטיחות, מוניטור ותמ״ל הם כבר סיפור אחר. הנה איך לחלק את הרשימה.",
+        "sections": [
+            ("מה כדאי להזמין", """
+<ul>
+<li><strong>טקסטיל קטן:</strong> חיתולי טטרה ממוסלין, שקי שינה ומגבות גיהוק. הם קלים, ובאמזון יש מבחר גדול של מותגים כמו aden + anais ו-HALO.</li>
+<li><strong>האכלה:</strong> בקבוקים, כוסות אימון, כפיות וצלחות סיליקון.</li>
+<li><strong>צעצועי התפתחות:</strong> נשכנים, רעשנים, טבעות השחלה ומשטחי פעילות.</li>
+<li><strong>ציוד ליציאה מהבית:</strong> ארגונית לעגלה, קופסה למנות תמ״ל או מושב אסלה מתקפל.</li>
+</ul>
+<p>את כל מה שבחרנו בתחום תמצאו בקטגוריה <a href="/category/kids/">ילדים ותינוקות</a>, ובמדריך <a href="/guides/new-baby-gifts/">מתנות ללידה</a>.</p>"""),
+            ("מה עדיף לקנות בארץ", """
+<ul>
+<li><strong>כיסא בטיחות לרכב:</strong> כאן חשוב שהכיסא יתאים לתקן, לרכב ולילד. בחנות בארץ אפשר לבדוק את ההתקנה ברכב עצמו, ויש למי לפנות אם משהו לא מתאים.</li>
+<li><strong>מוניטור ומצלמה לתינוק:</strong> מכשירים אלחוטיים כפופים לכללים של משרד התקשורת, והכללים ליבוא אישי השתנו בשנים האחרונות. בדקו באתר המשרד לפני שמזמינים. ודאו גם שהמטען מתאים ל-230 וולט.</li>
+<li><strong>מחמם בקבוקים, סטריליזטור ומשאבה חשמלית:</strong> מכשירים לשוק האמריקאי בנויים בדרך כלל ל-120 וולט. אם לא כתוב במפורש <em>100-240V</em>, הם לא מתאימים לשקע בישראל.</li>
+<li><strong>תמ״ל ומזון לתינוקות:</strong> על מזון ביבוא אישי חלות הגבלות של משרד הבריאות, ועל מזון תינוקות במיוחד. וגם כשזה אפשרי, לא כדאי שהאוכל של התינוק יהיה תלוי בתאריך הגעה של חבילה.</li>
+<li><strong>עגלה, מיטה ומזרן:</strong> גדולים וכבדים, והמשלוח יקר. גם קשה להחזיר אותם.</li>
+</ul>"""),
+            ("מתי להזמין לפני הלידה", """
+<p>משלוח רגיל מאמזון לישראל לוקח בדרך כלל כשבועיים, ולפעמים יותר. לכן כדאי להזמין בערך חודשיים לפני התאריך המשוער. ככה נשאר זמן להחליף מה שלא מתאים, וגם לידה מוקדמת לא תתפוס אתכם באמצע משלוח.</p>
+<p>שווה להתחיל בכמות קטנה. יש תינוקות שלא מסתדרים עם בקבוק או מוצץ מסוים, ולכן עדיף לנסות אחד לפני שקונים מארז גדול.</p>"""),
+            ("אונקיות, פאונד ופרנהייט: טבלת המרה", """
+<p>המידות בעמודי המוצר הן אמריקאיות. אלה ההמרות שתצטרכו הכי הרבה:</p>
+<div class="table-wrap"><table class="he-table he-table--2">
+<thead><tr><th>באמזון</th><th>אצלנו</th></tr></thead>
+<tbody>
+<tr><th>4 oz</th><td>כ-120 מ״ל</td></tr>
+<tr><th>9 oz</th><td>כ-265 מ״ל</td></tr>
+<tr><th>7 lb</th><td>כ-3.2 ק״ג</td></tr>
+<tr><th>12 lb</th><td>כ-5.4 ק״ג</td></tr>
+<tr><th>20 lb</th><td>כ-9 ק״ג</td></tr>
+<tr><th>68-75°F</th><td>כ-20 עד 24 מעלות</td></tr>
+<tr><th>0-3M</th><td>מידה לגיל לידה עד 3 חודשים</td></tr>
+</tbody></table></div>
+<p>בבגדים ובשקי שינה עדיף לבחור לפי המשקל ולא לפי הגיל. הטבלה של היצרן מופיעה בעמוד המוצר.</p>"""),
+            ("שינה בטוחה", """
+<p>לפני שמזמינים מוצרים לשינה, שלושה כללים מקובלים: משכיבים את התינוק על הגב, על מזרן יציב, ובלי כריות, שמיכות רכות, בובות או מגן ראש במיטה. כרית הנקה, משטח משחק ומושב רצפה לא מיועדים לשינה. שק עטיפה מפסיקים ברגע שהתינוק מתחיל לנסות להתהפך.</p>
+<p>בכל שאלה על הבריאות או על השינה של התינוק, התשובה היא אצל טיפת חלב או רופא הילדים, ולא בעמוד מוצר.</p>"""),
+            ("איך נשארים בלי מע״מ", f"""
+<p>הזמנה של עד {VAT_EXEMPT_MAX} דולר פטורה ממע״מ, ומ-{FREE_SHIP_MIN} דולר המשלוח חינם על מוצרים זכאים. כמה דברים קטנים לתינוק נכנסים בדרך כלל לטווח הזה. הפרטים: <a href="/he/vat-customs/">מע״מ ומכס על קניות מאמזון</a> ו<a href="/he/free-shipping/">משלוח חינם מאמזון לישראל</a>.</p>"""),
+        ],
+        "productPicks": ("מוצרים לתינוק שבחרנו", [
+            ("לימים הראשונים", ["aden-anais-essentials-muslin-swaddles-4-pack", "comfy-cubs-muslin-burp-cloths-10", "halo-sleepsack-cotton-swaddle-baby-blue", "infinno-wrist-rattles-foot-finder-socks"]),
+            ("להאכלה", ["philips-avent-natural-bottles-9oz-4", "munchkin-miracle-360-trainer-cup-2-pack", "numnum-pre-spoon-baby-spoons-2", "ezpz-happy-mat-silicone-suction-plate-blue"]),
+            ("למשחק ולהתפתחות", ["baby-einstein-kickin-tunes-play-gym-piano", "sassy-stacks-of-circles-stacking-rings", "move2play-interactive-baby-ball", "razbaby-chompy-silicone-teether"]),
+            ("ליציאה מהבית", ["momcozy-universal-stroller-organizer", "momcozy-purehug-baby-carrier", "termichy-travel-formula-dispenser", "alpine-muffy-baby-ear-muffs"]),
+        ]),
+        "faqs": [
+            ("מה כדאי לקנות לתינוק מאמזון?", "מוצרים קלים בלי חשמל: חיתולי טטרה, שקי שינה, בקבוקים, כוסות אימון, נשכנים וצעצועי התפתחות. בדקו בעמוד המוצר שהוא נשלח לישראל."),
+            ("כמה זמן לפני הלידה כדאי להזמין?", "בערך חודשיים לפני התאריך המשוער. משלוח רגיל לוקח בדרך כלל כשבועיים, וכך נשאר זמן גם לעיכוב או להחלפה."),
+            ("אפשר להזמין כיסא בטיחות מאמזון?", "עדיף לקנות בארץ. כך אפשר לוודא שהכיסא עומד בתקן המתאים, לבדוק את ההתקנה ברכב שלכם ולקבל שירות במקום."),
+            ("משאבת חלב או מחמם בקבוקים מארה״ב יעבדו בישראל?", "רק אם כתוב על המכשיר או על המטען 100-240V. מכשיר ל-120 וולט בלבד לא מתאים לשקע בישראל, ומתאם לתקע לא משנה את המתח."),
+        ],
+    },
+    {
+        "slug": "new-home",
+        "updated": "2026-12-20",
+        "categories": ["home", "kitchen"],
+        "title": "קניות לבית חדש מאמזון: מה להזמין, ואיך לא לטעות במידות",
+        "h1": "קניות לבית חדש מאמזון",
+        "metaTitle": "קניות לבית חדש מאמזון: מה כדאי להזמין וטבלת מידות",
+        "metaDescription": "עוברים דירה? מה כדאי להזמין מאמזון לבית חדש ומה לקנות בארץ, טבלת המרה של מידות מיטה, וילונות ושטיחים לס״מ, וסדר קנייה שחוסך מע״מ.",
+        "lead": "בדירה חדשה חסרים פתאום עשרות דברים קטנים. חלק מהם שווה להזמין מאמזון, וחלק ממש לא. הנה רשימה לפי חדרים, וטבלת מידות שתחסוך לכם סדין שלא נכנס על המזרן.",
+        "sections": [
+            ("מה כדאי להזמין, לפי חדר", """
+<ul>
+<li><strong>מטבח:</strong> קערות ערבוב, קרשי חיתוך, כלי מדידה, קופסאות אחסון, סכו״ם ומחבת טובה. עוד רעיונות בקטגוריית <a href="/category/kitchen/">המטבח</a>.</li>
+<li><strong>אמבטיה:</strong> מגבות, שטיח, מדפי מקלחת בהדבקה ומסננת שיער לניקוז.</li>
+<li><strong>חדר שינה:</strong> קולבים, מארגנים למגירות וכריות. על מצעים קראו קודם את החלק על המידות.</li>
+<li><strong>סלון וכניסה:</strong> ציפיות לכריות נוי, שטיח כניסה, ווים ורצועות לתליית תמונות בלי לקדוח.</li>
+<li><strong>ניקיון וכלי עבודה:</strong> מטליות מיקרופייבר, סט ביטים וגלאי לחוטי חשמל וקורות לפני שקודחים בקיר.</li>
+</ul>
+<p>הכול מרוכז בקטגוריית <a href="/category/home/">הבית</a>.</p>"""),
+            ("מה עדיף לקנות בארץ", """
+<ul>
+<li><strong>מוצרי חשמל לשקע:</strong> טוסטר, מיקסר, קומקום או מנורה מארה״ב בנויים בדרך כלל ל-120 וולט. בישראל המתח הוא 230 וולט.</li>
+<li><strong>רהיטים ומזרנים:</strong> המשלוח יקר וההחזרה מסובכת.</li>
+<li><strong>ברזים וחלקי אינסטלציה:</strong> ההברגות האמריקאיות לא תמיד מתאימות לצנרת בארץ. גם בראש טוש כדאי לבדוק את מידת החיבור לפני שמזמינים.</li>
+<li><strong>צלחות וכוסות זולות:</strong> הן כבדות ושבירות, ויש מבחר גדול בארץ.</li>
+</ul>"""),
+            ("טבלת מידות: מיטה, וילונות ושטיחים", """
+<p>באמזון המידות באינץ׳ וברגל. אינץ׳ הוא 2.54 ס״מ, ורגל היא כ-30.5 ס״מ.</p>
+<div class="table-wrap"><table class="he-table he-table--2">
+<thead><tr><th>באמזון</th><th>בסנטימטרים</th></tr></thead>
+<tbody>
+<tr><th>מיטה Twin</th><td>97×191. קרוב למיטת יחיד של 90×190</td></tr>
+<tr><th>מיטה Full</th><td>137×191. קרוב ל-140×190</td></tr>
+<tr><th>מיטה Queen</th><td>152×203. צר ב-8 ס״מ ממזרן 160×200</td></tr>
+<tr><th>מיטה King</th><td>193×203. רחב ב-13 ס״מ ממזרן 180×200</td></tr>
+<tr><th>וילון 63 אינץ׳</th><td>160 ס״מ אורך</td></tr>
+<tr><th>וילון 84 אינץ׳</th><td>213 ס״מ אורך</td></tr>
+<tr><th>שטיח 5×7 רגל</th><td>כ-152×213</td></tr>
+<tr><th>שטיח 8×10 רגל</th><td>כ-244×305</td></tr>
+</tbody></table></div>
+<p><strong>הטעות הנפוצה:</strong> סדין עם גומי במידת Queen למזרן ישראלי של 160×200. חסרים לו 8 ס״מ ברוחב, ולכן הוא עלול להימתח או לא להיכנס. מדדו את המזרן, כולל הגובה שלו, והשוו למידות בעמוד המוצר. שמיכות וציפיות הן פחות רגישות.</p>
+<p>גם בתבניות אפייה כדאי למדוד את התנור לפני שמזמינים. תבנית Half Sheet אמריקאית היא כ-46×33 ס״מ.</p>"""),
+            ("באיזה סדר לקנות", f"""
+<ol>
+<li><strong>לפני המעבר:</strong> מודדים חלונות, מזרנים, מגירות ותנור, ושומרים את המידות בטלפון.</li>
+<li><strong>שבועיים-שלושה לפני:</strong> מזמינים את מה שצריך כבר ביום הראשון, כמו מגבות, קולבים וכלי מטבח בסיסיים. משלוח רגיל לוקח בדרך כלל כשבועיים.</li>
+<li><strong>חודש אחרי:</strong> מזמינים ארגון ועיצוב. עד אז כבר ברור מה באמת חסר, וקונים פחות דברים מיותרים.</li>
+</ol>
+<p>החלוקה הזו עוזרת גם בתקציב. הזמנה בין {FREE_SHIP_MIN} ל-{VAT_EXEMPT_MAX} דולר, עם מוצרים זכאים, מקבלת משלוח חינם וגם פטור ממע״מ. מעל {VAT_EXEMPT_MAX} דולר משלמים {VAT_RATE}% על כל הסכום. שימו לב שחבילות מאותו ספק בהפרש של עד 72 שעות נחשבות למשלוח אחד: <a href="/he/vat-customs/">ההסבר המלא על מע״מ</a>.</p>"""),
+            ("מחפשים מתנה לבית חדש?", """
+<p>אם הדירה של מישהו אחר, קל יותר לבחור משהו שלא תלוי במידה: קערות ערבוב, קופסאות אחסון, סט מגבות או כלי בישול. יש עוד רעיונות במדריכים <a href="/guides/gifts-for-home-cooks/">מתנות לאוהבי בישול</a> ו<a href="/guides/gifts-under-50/">מתנות עד 50 דולר</a>.</p>"""),
+        ],
+        "productPicks": ("לבית חדש: מה שבחרנו", [
+            ("למטבח", ["pyrex-essentials-3-piece-mixing-bowl-set", "royal-craft-wood-bamboo-cutting-boards-3", "stilloye-40-piece-silverware-set-for-8", "tramontina-professional-10-inch-nonstick-pan"]),
+            ("לאמבטיה", ["amazon-basics-6-piece-cotton-towel-set-gray", "gorilla-grip-chenille-bath-rug-gray", "eudele-adhesive-shower-caddy-5-pack", "tubshroom-ultra-stainless-tub-drain-hair-catcher"]),
+            ("לארגון", ["amazon-basics-velvet-hangers-50-pack-black", "vtopmart-25-pack-clear-drawer-organizers", "command-medium-clear-hooks-7", "lifewit-105l-laundry-hamper-with-lid"]),
+            ("לניקיון ולתיקונים", ["o-cedar-easywring-spin-mop-bucket", "amazon-basics-microfiber-cleaning-cloths-24", "dewalt-40-piece-flextorq-screwdriver-bit-set", "franklin-sensors-prosensor-m210-stud-finder"]),
+        ]),
+        "faqs": [
+            ("מה כדאי להזמין מאמזון לבית חדש?", "דברים קטנים וקלים בלי חשמל: כלי מטבח, מגבות, קולבים, מארגנים למגירות, ווים להדבקה וכלי עבודה ידניים. רהיטים ומוצרי חשמל עדיף לקנות בארץ."),
+            ("מצעים במידת Queen מתאימים למיטה של 160×200?", "לא בטוח. Queen היא 152×203 ס״מ, כלומר צרה ב-8 ס״מ. סדין עם גומי עלול לא להיכנס. מדדו את המזרן והשוו למידות בעמוד המוצר."),
+            ("אפשר להשתמש במוצרי חשמל מאמזון עם מתאם?", "מתאם משנה רק את צורת התקע, לא את המתח. מכשיר שמתאים רק ל-120 וולט לא מתאים לשקע בישראל. חפשו בעמוד המוצר או על המכשיר 100-240V."),
+            ("כמה זמן לפני המעבר כדאי להזמין?", "שבועיים-שלושה לפני, כי משלוח רגיל לוקח בדרך כלל כשבועיים. אם אתם בתקופת חגים, הוסיפו עוד שבוע."),
+        ],
+    },
 ]
 
 
@@ -383,6 +510,19 @@ def article_links(current=None):
         for a in ARTICLES if a["slug"] != current)
 
 
+def links_for_category(slug):
+    """Articles worth reading before buying in this category, plus the two cost basics."""
+    picks = [a for a in ARTICLES if slug in a.get("categories", [])]
+    picks += [a for a in ARTICLES if a["slug"] in ("free-shipping", "vat-customs", "what-to-buy")]
+    return "".join(f'<a class="he-guide" href="/he/{a["slug"]}/"><span>{a["title"]}</span></a>' for a in picks)
+
+
+def links_for_guide(guide):
+    """The article a gift guide names in its optional "article" field."""
+    return "".join(f'<a class="he-guide" href="/he/{a["slug"]}/"><span>{a["title"]}</span></a>'
+                   for a in ARTICLES if a["slug"] == guide.get("article"))
+
+
 def render_article(site, a, published, *, base_page, render_product_card, esc, updated):
     base = site["url"].rstrip("/")
     secs = "".join(f'<h2>{h}</h2>{html}' for h, html in a["sections"])
@@ -400,6 +540,19 @@ def render_article(site, a, published, *, base_page, render_product_card, esc, u
             blocks.append(f'<h3 class="he-picks__title">{heading} <a href="/category/{cat}/">לכל המוצרים</a></h3>'
                           f'<div class="product-grid">{cards}</div>')
         picks_html = f'<section class="section container"><h2 class="section-title">המלצות לפי תחום</h2>{"".join(blocks)}</section>'
+    if a.get("productPicks"):  # hand-picked products for this article: (title, [(heading, [slugs])])
+        title, groups = a["productPicks"]
+        by_slug = {p["slug"]: p for p in published if p.get("availability") != "unavailable"}
+        blocks = []
+        for heading, slugs in groups:
+            items = [by_slug[s] for s in slugs if s in by_slug]
+            if not items:
+                continue
+            og = og or items[0]["image"]
+            blocks.append(f'<h3 class="he-picks__title">{heading}</h3><div class="product-grid">'
+                          f'{"".join(render_product_card(p, reveal=False) for p in items)}</div>')
+        if blocks:
+            picks_html += f'<section class="section container"><h2 class="section-title">{title}</h2>{"".join(blocks)}</section>'
     faq_html = "".join(f'<details class="he-faq"><summary>{q}</summary><p>{ans}</p></details>' for q, ans in a["faqs"])
     body = f"""
 <section class="page-hero container he-page">
