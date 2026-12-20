@@ -585,4 +585,5 @@ def render_article(site, a, published, *, base_page, render_product_card, esc, u
     ]
     return base_page(site, title=f"{a['metaTitle']} | {site['siteName']}", description=a["metaDescription"],
                      canonical_path=f"/he/{a['slug']}/", og_image=og, body_html=body,
+                     page_scripts=["/js/pages/collection.js"] if picks_html else None,
                      extra_head="".join(_ld(x) for x in ld))

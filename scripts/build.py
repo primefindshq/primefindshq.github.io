@@ -1338,6 +1338,7 @@ def render_new_page(site, products):
         canonical_path="/new/",
         og_image=by_day[days[0]][0]["image"] if days else None,
         body_html=body,
+        page_scripts=["/js/pages/collection.js"],
         extra_head=f'<script type="application/ld+json">{json.dumps(breadcrumb_ld(site, [("דף הבית", "/"), ("חדש באתר", None)]), ensure_ascii=False)}</script>',
     )
 

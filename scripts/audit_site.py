@@ -18,6 +18,7 @@ def target_exists(path):
 
 
 pages, broken, missing_img, meta_issues, titles = 0, Counter(), Counter(), [], Counter()
+dead_cta = []  # pages with Amazon buttons but no page script to give them an address
 for dirpath, _, files in os.walk(ROOT):
     if "/bot" in dirpath.replace("\\", "/"):
         continue
@@ -27,6 +28,8 @@ for dirpath, _, files in os.walk(ROOT):
         pages += 1
         rel = os.path.relpath(os.path.join(dirpath, f), ROOT).replace("\\", "/")
         html = open(os.path.join(dirpath, f), encoding="utf-8").read()
+        if "data-affiliate-link" in html and "/js/pages/" not in html:
+            dead_cta.append(rel)
         if "noindex" not in html:
             t = re.search(r"<title>(.*?)</title>", html, re.S)
             titles[t.group(1).strip() if t else ""] += 1
@@ -51,5 +54,6 @@ print(f"broken links {sum(broken.values())}: {list(broken.items())[:10]}")
 print(f"missing images/scripts {sum(missing_img.values())}: {list(missing_img.items())[:10]}")
 print(f"pages missing title/description/h1 {len(meta_issues)}: {meta_issues[:10]}")
 print(f"duplicate titles {len(dup_titles)}: {list(dup_titles.items())[:5]}")
+print(f"pages with dead Amazon buttons {len(dead_cta)}: {dead_cta[:10]}")
 print(f"products without affiliate link {len(no_link)}: {no_link[:10]}")
-sys.exit(1 if broken or missing_img or no_link else 0)
+sys.exit(1 if broken or missing_img or no_link or dead_cta else 0)
