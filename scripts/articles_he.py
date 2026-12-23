@@ -503,7 +503,7 @@ ARTICLES = [
         "sections": [
             ("נעליים: גברים ונשים", """
 <p>באמריקה יש סולם נפרד לגברים ולנשים. אותה נעל בדיוק מסומנת אצל נשים במספר גבוה יותר, בדרך כלל ב-1.5 או 2 מידות. לכן קודם בודקים אם הדגם הוא Men's או Women's. הטבלה לפי נייקי, ואורך כף הרגל מעוגל:</p>
-<div class="table-wrap"><table class="he-table">
+<div class="table-wrap"><table class="he-table he-table--num">
 <thead><tr><th>מידה אירופאית</th><th>US גברים</th><th>US נשים</th><th>אורך כף הרגל</th></tr></thead>
 <tbody>
 <tr><th>36.5</th><td>4.5</td><td>6</td><td>22.4 ס״מ</td></tr>
@@ -519,7 +519,7 @@ ARTICLES = [
 <p>במותגים אחרים ההמרה יכולה לזוז בחצי מידה ואפילו במידה שלמה. הטבלה של המותג עצמו, בעמוד המוצר, תמיד קובעת.</p>"""),
             ("נעלי ילדים: מה זה 9C ו-3Y", """
 <p>האות C (לפעמים T או Toddler) מסמנת מידות של פעוטות וילדים קטנים, והאות Y מסמנת ילדים גדולים יותר. אחרי 13C מתחילים לספור שוב מ-1Y. גם כאן לפי נייקי:</p>
-<div class="table-wrap"><table class="he-table">
+<div class="table-wrap"><table class="he-table he-table--num">
 <thead><tr><th>US ילדים</th><th>מידה אירופאית</th><th>אורך כף הרגל</th></tr></thead>
 <tbody>
 <tr><th>5C</th><td>21</td><td>12.5 ס״מ</td></tr>
@@ -561,7 +561,7 @@ ARTICLES = [
 <p>אחר כך פותחים את הקישור <strong>Size Chart</strong> בעמוד המוצר, ליד בחירת המידה. שימו לב אם הטבלה מציגה מידות גוף (Body) או מידות של הבגד עצמו (Garment). מידות הבגד תמיד גדולות יותר.</p>"""),
             ("בגדי ילדים: 24M זה לא 2T", """
 <p>M הוא חודשים ו-T הוא Toddler, פעוט. לפי המותג Carter's, מידה 24M משאירה מקום לחיתול, ו-2T מיועדת לילד שאולי כבר נגמל. בחרו לפי הגובה, לא לפי הגיל:</p>
-<div class="table-wrap"><table class="he-table">
+<div class="table-wrap"><table class="he-table he-table--num">
 <thead><tr><th>מידה</th><th>גובה</th><th>משקל</th></tr></thead>
 <tbody>
 <tr><th>12M</th><td>72-76 ס״מ</td><td>9.5-11 ק״ג</td></tr>

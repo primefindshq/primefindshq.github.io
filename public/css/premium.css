@@ -558,3 +558,5 @@ html[data-motion="reduce"] [data-reveal] { opacity: 1; transform: none; }
 .he-article li::marker, .he-steps li::marker { color: var(--color-coral); font-weight: 600; }
 .he-table--2 { min-width: 0; }
 .he-table--2 th { width: 42%; }
+.he-table--num { min-width: 0; }
+@media (max-width: 480px) { .he-table--num th, .he-table--num td { padding: .55rem .5rem; } }
