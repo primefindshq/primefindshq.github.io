@@ -974,7 +974,7 @@ def render_homepage(site, categories, products, counts, collections=(), videos=(
     return base_page(
         site,
         title=f"{site['siteName']} | מוצרים שווים מאמזון ורעיונות למתנה",
-        description=f"{len(products):,} מוצרים נבחרים מאמזון עם דירוגים אמיתיים ומחירים שנבדקו, ומדריכי מתנות לכל אחד ולכל תקציב.",
+        description=f"{len(products):,} מוצרים נבחרים מאמזון עם הסבר בעברית, מדריכי מתנות לכל אחד, ומדריכים על משלוח, מע״מ והחזרות לקונים מישראל.",
         canonical_path="/",
         body_html=body,
         active_nav="home",
@@ -1586,7 +1586,7 @@ def render_product_page(site, product, category, related_products, featured_in=(
       <div class="cta-panel pd-enter pd-enter--3">
         <a class="btn btn--primary btn--full" data-affiliate-link data-product-slug="{product['slug']}" aria-label="בדיקת מחיר באמזון: {esc(product['name'])} (נפתח בלשונית חדשה)">בדיקת מחיר באמזון {CHEVRON_ICON}</a>
         <p class="cta-panel__disclaimer"><strong>לפני ההזמנה, בדקו באמזון שהמוצר נשלח לישראל ומה עלות המשלוח.</strong> נפתח בלשונית חדשה. קישור שותפים: ייתכן שנקבל עמלה, בלי עלות נוספת עבורכם. <a href="/affiliate-disclosure.html">גילוי נאות</a>.</p>
-        <p class="cta-panel__disclaimer"><a href="/he/free-shipping/">משלוח חינם לישראל מעל 49 דולר</a> · <a href="/he/vat-customs/">מתי משלמים מע״מ</a> · <a href="/he/tracking/">מעקב משלוח</a> · <a href="/he/returns/">איך מחזירים מוצר</a></p>
+        <p class="cta-panel__disclaimer"><a href="/he/free-shipping/">משלוח חינם לישראל מעל 49 דולר</a> · <a href="/he/vat-customs/">מתי משלמים מע״מ</a> · <a href="/he/tracking/">מעקב משלוח</a> · <a href="/he/returns/">איך מחזירים מוצר</a>{' · <a href="/he/sizes/">טבלת מידות</a>' if product.get('sized') else ''}</p>
       </div>
       <div class="pd-enter pd-enter--4">
         <h2 class="sr-only">על המוצר</h2>

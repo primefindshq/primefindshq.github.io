@@ -65997,7 +65997,8 @@
     "createdAt": "2026-11-07T00:00:00.000Z",
     "updatedAt": "2026-12-03T08:54:36.000Z",
     "brand": "Crocs",
-    "availabilityCheckedAt": "2026-12-03"
+    "availabilityCheckedAt": "2026-12-03",
+    "sized": true
   },
   {
     "id": "prd-1566",
@@ -73699,7 +73700,8 @@
     "createdAt": "2026-11-29T08:54:36.000Z",
     "updatedAt": "2026-12-03T08:54:36.000Z",
     "brand": "Roller Derby",
-    "availabilityCheckedAt": "2026-12-03"
+    "availabilityCheckedAt": "2026-12-03",
+    "sized": true
   },
   {
     "id": "prd-1757",
@@ -82338,7 +82340,8 @@
     "createdAt": "2026-12-03T08:56:16.000Z",
     "updatedAt": "2026-12-03T08:56:16.000Z",
     "brand": "Under Armour",
-    "availabilityCheckedAt": "2026-12-03"
+    "availabilityCheckedAt": "2026-12-03",
+    "sized": true
   },
   {
     "id": "prd-1975",
@@ -82377,7 +82380,8 @@
     "createdAt": "2026-12-03T08:56:16.000Z",
     "updatedAt": "2026-12-03T08:56:16.000Z",
     "brand": "Niorasen",
-    "availabilityCheckedAt": "2026-12-03"
+    "availabilityCheckedAt": "2026-12-03",
+    "sized": true
   },
   {
     "id": "prd-1976",
@@ -82729,7 +82733,8 @@
     "createdAt": "2026-12-03T08:56:16.000Z",
     "updatedAt": "2026-12-03T08:56:16.000Z",
     "brand": "THE GYM PEOPLE",
-    "availabilityCheckedAt": "2026-12-03"
+    "availabilityCheckedAt": "2026-12-03",
+    "sized": true
   },
   {
     "id": "prd-1985",
@@ -82768,7 +82773,8 @@
     "createdAt": "2026-12-03T08:56:16.000Z",
     "updatedAt": "2026-12-03T08:56:16.000Z",
     "brand": "Trendy Queen",
-    "availabilityCheckedAt": "2026-12-03"
+    "availabilityCheckedAt": "2026-12-03",
+    "sized": true
   },
   {
     "id": "prd-1986",
@@ -82805,7 +82811,8 @@
     "createdAt": "2026-12-03T08:56:16.000Z",
     "updatedAt": "2026-12-03T08:56:16.000Z",
     "brand": "PURE CHAMP",
-    "availabilityCheckedAt": "2026-12-03"
+    "availabilityCheckedAt": "2026-12-03",
+    "sized": true
   },
   {
     "id": "prd-1987",
@@ -83967,7 +83974,8 @@
     "createdAt": "2026-12-03T08:56:16.000Z",
     "updatedAt": "2026-12-03T08:56:16.000Z",
     "brand": "Gildan",
-    "availabilityCheckedAt": "2026-12-03"
+    "availabilityCheckedAt": "2026-12-03",
+    "sized": true
   },
   {
     "id": "prd-2017",
@@ -84004,7 +84012,8 @@
     "createdAt": "2026-12-03T08:56:16.000Z",
     "updatedAt": "2026-12-03T08:56:16.000Z",
     "brand": "CRZ YOGA",
-    "availabilityCheckedAt": "2026-12-03"
+    "availabilityCheckedAt": "2026-12-03",
+    "sized": true
   },
   {
     "id": "prd-2018",
