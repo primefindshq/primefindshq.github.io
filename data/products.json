@@ -3344,7 +3344,8 @@
     "createdAt": "2026-09-19T00:00:00.000Z",
     "updatedAt": "2026-12-05T08:25:40.000Z",
     "availabilityCheckedAt": "2026-12-05",
-    "brand": "SCRIB3D"
+    "brand": "SCRIB3D",
+    "powered": true
   },
   {
     "id": "prd-0113",
@@ -5034,7 +5035,8 @@
     "createdAt": "2026-09-23T00:00:00.000Z",
     "updatedAt": "2026-12-05T08:25:40.000Z",
     "availabilityCheckedAt": "2026-12-05",
-    "brand": "Vornado"
+    "brand": "Vornado",
+    "powered": true
   },
   {
     "id": "prd-0149",
@@ -21749,7 +21751,8 @@
     "createdAt": "2026-10-02T00:00:00.000Z",
     "updatedAt": "2026-12-05T08:25:40.000Z",
     "availabilityCheckedAt": "2026-12-05",
-    "brand": "havit"
+    "brand": "havit",
+    "powered": true
   },
   {
     "id": "prd-0533",
@@ -65785,7 +65788,8 @@
     "createdAt": "2026-11-03T00:00:00.000Z",
     "updatedAt": "2026-12-03T08:54:36.000Z",
     "brand": "BOSS",
-    "availabilityCheckedAt": "2026-12-03"
+    "availabilityCheckedAt": "2026-12-03",
+    "powered": true
   },
   {
     "id": "prd-1561",
@@ -75028,7 +75032,8 @@
     "createdAt": "2026-11-29T08:54:36.000Z",
     "updatedAt": "2026-12-03T08:54:36.000Z",
     "brand": "Flycatcher",
-    "availabilityCheckedAt": "2026-12-03"
+    "availabilityCheckedAt": "2026-12-03",
+    "powered": true
   },
   {
     "id": "prd-1790",
@@ -76566,7 +76571,8 @@
     "createdAt": "2026-12-01T08:39:33.000Z",
     "updatedAt": "2026-12-05T08:25:40.000Z",
     "brand": "PURBHE",
-    "availabilityCheckedAt": "2026-12-05"
+    "availabilityCheckedAt": "2026-12-05",
+    "powered": true
   },
   {
     "id": "prd-1828",
@@ -76843,7 +76849,8 @@
     "createdAt": "2026-12-01T08:39:33.000Z",
     "updatedAt": "2026-12-05T08:25:40.000Z",
     "brand": "Svetaecho",
-    "availabilityCheckedAt": "2026-12-05"
+    "availabilityCheckedAt": "2026-12-05",
+    "powered": true
   },
   {
     "id": "prd-1835",
@@ -83622,7 +83629,8 @@
     "createdAt": "2026-12-03T08:56:16.000Z",
     "updatedAt": "2026-12-03T08:56:16.000Z",
     "brand": "Little Tikes",
-    "availabilityCheckedAt": "2026-12-03"
+    "availabilityCheckedAt": "2026-12-03",
+    "powered": true
   },
   {
     "id": "prd-2008",
@@ -84787,7 +84795,8 @@
     "createdAt": "2026-12-05T08:44:04.000Z",
     "updatedAt": "2026-12-05T08:44:04.000Z",
     "brand": "MENEEA",
-    "availabilityCheckedAt": "2026-12-05"
+    "availabilityCheckedAt": "2026-12-05",
+    "powered": true
   },
   {
     "id": "prd-2038",
@@ -85313,7 +85322,8 @@
     "createdAt": "2026-12-05T08:44:04.000Z",
     "updatedAt": "2026-12-05T08:44:04.000Z",
     "brand": "Cricut",
-    "availabilityCheckedAt": "2026-12-05"
+    "availabilityCheckedAt": "2026-12-05",
+    "powered": true
   },
   {
     "id": "prd-2051",
@@ -87794,7 +87804,8 @@
     "createdAt": "2026-12-05T08:44:04.000Z",
     "updatedAt": "2026-12-05T08:44:04.000Z",
     "brand": "Grupo Erik",
-    "availabilityCheckedAt": "2026-12-05"
+    "availabilityCheckedAt": "2026-12-05",
+    "powered": true
   },
   {
     "id": "prd-2113",

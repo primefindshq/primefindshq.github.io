@@ -1371,7 +1371,7 @@ def render_hebrew_page(site, guides):
     <li>פעם ראשונה באמזון? כדאי קודם להגדיר כתובת בישראל ותצוגה בעברית: <a href="/he/amazon-hebrew/">אמזון בעברית</a>.</li>
     <li>לוחצים על הכפתור <strong>בדיקת מחיר באמזון</strong> ליד המוצר. הקישור פותח את עמוד המוצר באמזון בלשונית חדשה.</li>
     <li>באמזון בודקים את המחיר העדכני, אם המוצר נשלח לישראל ומה עלות המשלוח. לא כל מוצר נשלח לישראל. אמזון מציעה משלוח חינם לישראל על מוצרים מסוימים בהזמנה מעל $49, וזה מופיע בעמוד המוצר כשהם זכאים.</li>
-    <li>מוצרים חשמליים מארה״ב מיועדים בדרך כלל למתח של 120 וולט, ובישראל המתח הוא 230 וולט. כדאי לבדוק זאת לפני שקונים.</li>
+    <li>מוצרים חשמליים מארה״ב מיועדים בדרך כלל למתח של 120 וולט, ובישראל המתח הוא 230 וולט. <a href="/he/electricity/">כך בודקים לפני שקונים</a>.</li>
     <li>משלמים ישירות באמזון. אנחנו לא מוכרים כלום בעצמנו ולא רואים את פרטי ההזמנה. ייתכנו מע״מ ומכס לפי הכללים בישראל.</li>
   </ol>
   <p class="he-note">הקישורים באתר הם קישורי שותפים: אם קונים דרכם, ייתכן שנקבל עמלה מאמזון, בלי עלות נוספת עבורכם. <a href="/affiliate-disclosure.html">לגילוי הנאות</a>.</p>
@@ -1586,7 +1586,7 @@ def render_product_page(site, product, category, related_products, featured_in=(
       <div class="cta-panel pd-enter pd-enter--3">
         <a class="btn btn--primary btn--full" data-affiliate-link data-product-slug="{product['slug']}" aria-label="בדיקת מחיר באמזון: {esc(product['name'])} (נפתח בלשונית חדשה)">בדיקת מחיר באמזון {CHEVRON_ICON}</a>
         <p class="cta-panel__disclaimer"><strong>לפני ההזמנה, בדקו באמזון שהמוצר נשלח לישראל ומה עלות המשלוח.</strong> נפתח בלשונית חדשה. קישור שותפים: ייתכן שנקבל עמלה, בלי עלות נוספת עבורכם. <a href="/affiliate-disclosure.html">גילוי נאות</a>.</p>
-        <p class="cta-panel__disclaimer"><a href="/he/free-shipping/">משלוח חינם לישראל מעל 49 דולר</a> · <a href="/he/vat-customs/">מתי משלמים מע״מ</a> · <a href="/he/tracking/">מעקב משלוח</a> · <a href="/he/returns/">איך מחזירים מוצר</a>{' · <a href="/he/sizes/">טבלת מידות</a>' if product.get('sized') else ''}</p>
+        <p class="cta-panel__disclaimer"><a href="/he/free-shipping/">משלוח חינם לישראל מעל 49 דולר</a> · <a href="/he/vat-customs/">מתי משלמים מע״מ</a> · <a href="/he/tracking/">מעקב משלוח</a> · <a href="/he/returns/">איך מחזירים מוצר</a>{' · <a href="/he/sizes/">טבלת מידות</a>' if product.get('sized') else ''}{' · <a href="/he/electricity/">האם זה יעבוד בחשמל בישראל</a>' if product.get('powered') else ''}</p>
       </div>
       <div class="pd-enter pd-enter--4">
         <h2 class="sr-only">על המוצר</h2>
