@@ -160,8 +160,12 @@ for (const [he, en] of Object.entries(HEBREW_BRANDS)) SEARCH_ALIASES[he] = [...(
 function fieldScore(field, token) {
   if (!field) return 0;
   if (field.split(' ').some((w) => w === token)) return 2; // whole-word hit
-  // partial hit (prefix / inside a word) -- but very short words must match whole, or "tv" finds every "activity"
-  return token.length >= 3 && field.includes(token) ? 1 : 0;
+  // partial hit -- but very short words must match whole, or "tv" finds every "activity"
+  if (token.length < 3) return 0;
+  // Hebrew: start of a word, optionally after attached letters ("לפיצה", "והכוסות"),
+  // so "פיצה" doesn't find "קפיצה".
+  if (/^[א-ת]/.test(token)) return new RegExp(`(^| )[והבלמשכ]{0,3}${token}`).test(field) ? 1 : 0;
+  return field.includes(token) ? 1 : 0;
 }
 
 /** Client-side search across name / category / tags / description.
